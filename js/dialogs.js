@@ -261,7 +261,7 @@ function showHelp() {
     <p>Messages stay in the order you send them. A date label appears whenever the date changes.</p>
     <h3>Save your work</h3>
     <p>Under Screen settings, enter the width and height in pixels and click Apply size. Scroll each chat separately. Save screenshot downloads one view at that size, including its status bar.</p>
-    <p>Enter a phone time to freeze the clock, or switch on Live time. The simulated battery drops from 67% to 54% by one point every five minutes. Click the battery percentage to reset it.</p>
+    <p>Enter a phone time to freeze the clock, or switch on Live time. Click the battery on either phone to edit it. Type a number from 0 to 100, use the slider or press − and +. The level stays fixed on both phones. Auto drain starts at 67% and drops one point every five minutes until 54%.</p>
     <p>Use Project → Save project file to keep a backup with both profiles, images, screen settings and the entire conversation.</p>
     <button class="btn primary" type="button" data-close>Got it</button>
   </div>`);

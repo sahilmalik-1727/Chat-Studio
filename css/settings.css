@@ -15,7 +15,7 @@
   border: 1px solid var(--stroke); border-radius: 8px; color: #31443c; max-width: 100%;
 }
 .size-fields, .clock-fields { align-items: flex-end; }
-.size-fields > label, .phone-time, .battery-options { display: grid; flex: 1; min-width: 0; gap: 5px; }
+.size-fields > label, .phone-time { display: grid; flex: 1; min-width: 0; gap: 5px; }
 .size-fields label, .clock-fields { font-size: 13px; color: #52625b; font-weight: 550; }
 .pixel-field, #status-time {
   background: #fff; border: 1px solid var(--stroke); border-radius: 9px;
@@ -37,9 +37,6 @@
 .clock-fields { justify-content: space-between; gap: 18px; }
 .live-label { height: 40px; }
 .phone-time { min-width: 135px; max-width: 190px; flex: 1.3; }
-.battery-options { flex: .85; min-width: 85px; max-width: 128px; }
-#reset-battery { justify-content: space-between; color: var(--ink); padding-inline: 12px; gap: 9px; font-size: 14px; }
-#reset-battery .glyph { color: var(--green); }
 @media (min-width: 981px) {
   .workspace { row-gap: 21px; }
   .editor { min-height: 618px; }
@@ -47,7 +44,6 @@
   .short-output #screen-settings { grid-column: 2 / -1; grid-template-columns: minmax(0,1fr); gap: 18px; }
   .short-output .status-settings { padding: 17px 0 0; border: 0; border-top: 1px solid var(--line); }
   .short-output .phone-time { max-width: none; }
-  .short-output .battery-options { max-width: 150px; }
   .short-output { grid-template-rows: auto 1fr; }
 }
 @media (max-width: 1100px) {
@@ -63,8 +59,6 @@
   #apply-size { margin-left: 0; padding-inline: 10px; font-size: 13px; }
   .clock-fields { gap: 8px; }
   .phone-time { min-width: 122px; }
-  .battery-options { min-width: 74px; }
-  #reset-battery { padding-inline: 8px; gap: 5px; }
   #jump-settings span { display: none; }
   .live-label { gap: 5px; }
   .workspace { grid-template-rows: 42px auto auto; }
@@ -85,13 +79,11 @@
   #apply-size { margin-top: 5px; width: 100%; font-size: 14px; }
   .clock-fields { gap: 8px 14px; flex-wrap: wrap; }
   .phone-time { min-width: 123px; }
-  .battery-options { min-width: 76px; }
 }
 @media (max-width: 380px) {
   #screen-settings { padding-inline: 12px; }
-  .clock-fields { display: grid; grid-template-columns: 1fr 90px; }
-  .live-label { grid-row: 2; height: 28px; }
-  .battery-options { grid-row: 1; grid-column: 2; }
+  .clock-fields { display: grid; grid-template-columns: 1fr auto; }
+  .live-label { grid-row: 1; grid-column: 2; height: 40px; }
   .switch-label { font-size: 12px; gap: 5px; }
   .top-actions { gap: 2px; }
   .brand { gap: 4px; }

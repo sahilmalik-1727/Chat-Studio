@@ -7,20 +7,22 @@
   <meta name="description" content="Create and save two sides of a simulated WhatsApp conversation, offline.">
   <title>Chat Studio • WhatsApp simulator</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/studio.css">
-  <link rel="stylesheet" href="css/settings.css">
-  <link rel="stylesheet" href="css/screen.css" id="screen-styles">
-  <link rel="stylesheet" href="css/dialogs.css">
-  <link rel="stylesheet" href="css/crop.css">
-  <script defer src="js/icons.js"></script>
-  <script defer src="assets/embedded.js"></script>
-  <script defer src="js/storage.js"></script>
-  <script defer src="js/crop.js"></script>
-  <script defer src="js/capture.js"></script>
-  <script defer src="js/chat.js"></script>
-  <script defer src="js/settings.js"></script>
-  <script defer src="js/dialogs.js"></script>
-  <script defer src="js/app.js"></script>
+  <link rel="stylesheet" href="css/studio.css?v=3">
+  <link rel="stylesheet" href="css/settings.css?v=3">
+  <link rel="stylesheet" href="css/screen.css?v=3" id="screen-styles">
+  <link rel="stylesheet" href="css/dialogs.css?v=3">
+  <link rel="stylesheet" href="css/crop.css?v=3">
+  <script defer src="js/icons.js?v=3"></script>
+  <script defer src="js/battery.js?v=3"></script>
+  <script defer src="assets/embedded.js?v=3"></script>
+  <script defer src="js/storage.js?v=3"></script>
+  <script defer src="js/crop.js?v=3"></script>
+  <script defer src="js/capture.js?v=3"></script>
+  <script defer src="js/chat.js?v=3"></script>
+  <script defer src="js/settings.js?v=3"></script>
+  <script defer src="js/dialogs.js?v=3"></script>
+  <script defer src="js/app.js?v=3"></script>
+  <link rel="stylesheet" href="css/battery.css?v=3">
 </head>
 <body>
   <header class="top">
@@ -117,17 +119,12 @@
         <div class="clock-fields">
           <label class="phone-time">Phone time<input type="time" id="status-time" required step="60"></label>
           <label class="switch-label live-label"><input type="checkbox" role="switch" id="clock-live" checked>Live time</label>
-          <div class="battery-options">
-            <span>Battery</span>
-            <button type="button" id="reset-battery" class="btn outline" title="Reset the simulated battery to 67%" aria-label="Reset battery to 67 percent">
-              <span id="battery-level">67%</span><span data-icon="RotateCcw" data-size="15"></span>
-            </button>
-          </div>
         </div>
       </div>
+      <div id="battery-settings" class="power-panel" role="group" aria-label="Phone battery"></div>
     </section>
   </main>
-  <footer style="text-align:center;padding:0 16px 24px;color:var(--muted);font-size:13px">Chat Studio by <strong>Sahil Malik</strong></footer>
+  <footer class="studio-credit"><img src="assets/mark.svg" alt="" width="24" height="24"><b>Chat Studio</b> by <strong>Sahil Malik</strong></footer>
   <div id="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

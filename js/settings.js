@@ -21,27 +21,16 @@ function statusBarMarkup() {
         <rect x="14.7" y="5.9" width="4" height="18.7" rx="1.4"/>
         <rect x="19.5" y="1.6" width="4" height="23" rx="1.4"/>
       </svg>
-      <span class="battery-pill" role="img"><span class="battery-number"></span></span>
+      <span class="battery-pill" role="button" tabindex="0"><span class="battery-number"></span></span>
     </div>
   </div>`;
 }
-
-const drainStep = 5 * 60 * 1000;
-const batteryKey = 'chat-studio:battery:' + location.pathname;
-let batteryStart = Date.now();
-try {
-  const previous = Number(sessionStorage.getItem(batteryKey));
-  if (previous > 0 && previous <= batteryStart) batteryStart = previous;
-  sessionStorage.setItem(batteryKey, String(batteryStart));
-} catch { /* The simulation also runs when session storage is blocked. */ }
 
 function updatePhoneStatus() {
   const device = project.device;
   const value = device.live ? currentTime() : device.manualTime;
   const [hours,minutes] = value.split(':');
   const clock = (Number(hours) % 12 || 12) + ':' + minutes;
-  const steps = Math.max(0, Math.floor((Date.now() - batteryStart) / drainStep));
-  const charge = String(Math.max(54, 67 - steps));
   for (const screen of screens) {
     const time = $('.status-time', screen);
     if (time.textContent !== clock) {
@@ -49,14 +38,8 @@ function updatePhoneStatus() {
       time.setAttribute('aria-label', displayTime(value));
     }
     $('.camera-hole', screen).hidden = !device.cutout;
-    const label = $('.battery-number', screen);
-    if (label.textContent !== charge) {
-      label.textContent = charge;
-      label.parentElement.style.setProperty('--charge', charge + '%');
-      label.parentElement.setAttribute('aria-label', 'Battery ' + charge + '%');
-    }
   }
-  if ($('#battery-level').textContent !== charge + '%') $('#battery-level').textContent = charge + '%';
+  BatteryPanel.show();
   if (device.live && document.activeElement !== $('#status-time') && $('#status-time').value !== value) {
     $('#status-time').value = value;
   }
@@ -96,6 +79,7 @@ function setPhoneFrame(width, height) {
 function loadScreenSettings() {
   project.device ??= {width:1080, height:1920, live:true, manualTime:currentTime(), cutout:true};
   const device = project.device;
+  BatteryPanel.mount($('#battery-settings'), device, persist);
   $('#output-width').value = device.width;
   $('#output-height').value = device.height;
   $('#output-width').setCustomValidity('');
@@ -170,12 +154,6 @@ function bindScreenSettings() {
     project.device.cutout = event.target.checked;
     updatePhoneStatus();
     persist();
-  };
-  $('#reset-battery').onclick = () => {
-    batteryStart = Date.now();
-    try { sessionStorage.setItem(batteryKey, String(batteryStart)); } catch {}
-    updatePhoneStatus();
-    notify('Battery reset to 67%');
   };
   // Derive values from the clock to catch up even after sleep or a suspended tab.
   setInterval(updatePhoneStatus, 1000);

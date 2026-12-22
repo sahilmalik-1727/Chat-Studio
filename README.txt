@@ -20,11 +20,23 @@ SCREENSHOT SIZE AND PHONE STATUS
   Keep each dimension at or below 8192 pixels and the image within 33,554,432 pixels overall.
 • The top bar uses the device's local clock by default. Edit Phone time to freeze it at
   a chosen time. Turn Live time back on to follow the clock. This leaves message times alone.
-• The Wi-Fi 6 and signal icons are simulated. The battery starts at 67%, drops one point
-  every five minutes, then holds at 54%. Click the battery percentage to restart at 67%.
-  The battery runs for the current tab session. Uncheck Camera cutout to hide the center lens.
+• The Wi-Fi 6 and signal icons are simulated. Uncheck Camera cutout to hide the center lens.
 • Your size, manual clock and camera choices are included in saved projects. Earlier project
   files open with the default 1080 × 1920 size and live time.
+
+BATTERY PERCENTAGE
+Click the battery on either phone or scroll to Battery percentage below
+the previews. Type a number from 0 to 100, use the slider or press − and +.
+Both phones and their PNGs update immediately. Your choice is saved with
+the project. Auto drain is optional. It starts at 67% and drops one point
+every five minutes until 54%. Any manual change turns it off.
+
+PUBLISHING
+Upload the contents of the extracted folder together, including index.html,
+js, css and assets. Alternatively, use just the standalone HTML as your
+web page. Both versions include the editable battery and footer. If you
+are replacing an existing site, save a project backup first. Settings
+and conversations are stored per browser and page address.
 
 WORKING WITH MESSAGES
 • Enter sends. Shift + Enter inserts a line break. The message bar inside each phone also works.

@@ -1,0 +1,110 @@
+/* Workspace controls only. The saved PNG uses the phone's own status bar. */
+.power-panel,.studio-credit {
+  --accent: var(--deep, #2556da);
+  --accent-light: var(--wash,#e9efff);
+  --rule: var(--stroke,#d9e1ee);
+}
+.power-panel {
+  grid-column:1/-1; display:flex; align-items:center; gap:clamp(18px,2.5vw,38px);
+  border-top:1px solid var(--line); padding:19px 0 0; min-width:0;
+  font-size:13px; color:var(--ink); position:relative;
+}
+#screen-settings { row-gap:20px; }
+.settings .power-panel { padding:18px 0; }
+.power-name,.power-auto,.power-range,.power-stepper,.power-input,.studio-credit {
+  display:flex; align-items:center;
+}
+.power-name { font-weight:650; font-size:15px; letter-spacing:-.28px; gap:9px; white-space:nowrap; cursor:text; }
+.power-name svg { color:var(--accent); flex:none; }
+.power-stepper {
+  border:1px solid var(--rule); border-radius:10px; flex:none; background:white;
+  overflow:hidden; height:40px; box-shadow:0 1px 2px #00000006;
+}
+.power-stepper:focus-within {
+  border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-light);
+}
+.power-panel .power-stepper button {
+  display:grid; place-items:center; width:36px; height:100%; font-size:20px;
+  font-weight:500; line-height:1; padding:0; background:transparent; color:var(--accent);
+}
+.power-panel .power-stepper button:hover {background:var(--accent-light)}
+.power-panel .power-stepper button:focus-visible {outline-offset:-3px}
+.power-input {
+  height:100%; width:72px; border-inline:1px solid var(--rule); justify-content:center;
+  color:var(--muted); font-weight:500; font-size:14px; gap:2px; cursor:text;
+}
+.power-panel #studio-battery {
+  flex:none; border:none; width:33px; padding:0; font-size:16px; font-weight:600;
+  font-variant-numeric:tabular-nums; font-family:inherit; text-align:right;
+  color:var(--ink); height:100%; background:transparent; outline:0; box-shadow:none;
+  border-radius:0; margin-left:-5px;
+}
+.power-panel #studio-battery[aria-invalid="true"] {color:#b72839}
+.power-range {gap:13px; flex:1; min-width:0; color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums}
+.power-panel #battery-slider {
+  --bar-color:var(--green,var(--blue)); appearance:none; min-width:0; width:100%; flex:1;
+  height:34px; padding:0; cursor:pointer; background:transparent; margin:0; border:0;
+  box-shadow:none; accent-color:var(--bar-color);
+}
+#battery-slider::-webkit-slider-runnable-track {
+  height:6px; border-radius:10px;
+  background:linear-gradient(to right,var(--bar-color) var(--fill),var(--rule) var(--fill));
+}
+#battery-slider::-webkit-slider-thumb {
+  appearance:none; width:18px; height:18px; border-radius:50%; background:white;
+  border:4px solid var(--bar-color); box-shadow:0 1px 4px #0002; margin-top:-6px;
+}
+#battery-slider::-moz-range-track {height:6px;border-radius:10px;background:var(--rule)}
+#battery-slider::-moz-range-progress {height:6px;border-radius:10px;background:var(--bar-color)}
+#battery-slider::-moz-range-thumb {width:11px;height:11px;border-radius:50%;background:white;border:4px solid var(--bar-color)}
+.power-panel #battery-slider:focus-visible {outline:2px solid var(--accent); outline-offset:3px}
+.power-auto {font-size:13px; font-weight:500; white-space:nowrap; gap:8px; cursor:pointer}
+.power-auto input[type=checkbox] {width:16px; height:16px; margin:0; cursor:pointer; accent-color:var(--green,var(--blue))}
+.power-hint {position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden}
+.power-error {
+  position:absolute; bottom:calc(100% - 10px); left:25%; background:#a32234;
+  color:white; border-radius:8px; padding:7px 11px; font-size:12px;
+}
+.status-bar .battery-pill {cursor:pointer}
+.status-bar .battery-pill:focus-visible {outline:2px solid #237dec; outline-offset:3px}
+.studio-credit {
+  justify-content:center; gap:8px; color:var(--muted); font-size:14px; line-height:24px;
+  padding:2px 12px 30px; text-align:center; white-space:nowrap;
+}
+.studio-credit::before,.studio-credit::after {
+  content:""; width:min(10vw,104px); height:1px; margin:0 8px;
+  background:linear-gradient(to right,transparent,var(--rule));
+}
+.studio-credit::after {transform:rotate(180deg)}
+.studio-credit img {width:24px;height:24px}
+.studio-credit b {color:var(--ink); font-size:15px; letter-spacing:-.44px; font-weight:680}
+.studio-credit strong {color:var(--accent); font-weight:630; letter-spacing:-.18px}
+@media(max-width:840px) {
+  .power-panel {gap:18px}
+  .power-range {gap:9px}
+}
+@media(max-width:740px) {
+  .power-panel {display:grid; grid-template-columns:auto 1fr; gap:12px 15px}
+  .power-stepper {grid-column:1; grid-row:2; justify-self:start}
+  .power-range {grid-column:2; grid-row:2; min-width:118px}
+  .power-auto {grid-column:2; grid-row:1; justify-self:end}
+  .power-error {left:0}
+}
+@media(max-width:740px) {
+  .power-panel {gap:12px 7px}
+  .power-name {font-size:14px; gap:6px}
+  .power-name svg {width:17px}
+  .power-range {min-width:0; gap:7px}
+  .power-panel .power-range span {display:none}
+  .power-auto {font-size:12px; gap:6px}
+  .power-panel .power-stepper button {width:34px}
+  .studio-credit {gap:6px; font-size:13px; padding-bottom:23px}
+  .studio-credit::before,.studio-credit::after {margin:0 3px; flex:0 1 46px}
+}
+@media(max-width:385px) {
+  .power-name svg {display:none}
+  .power-name {font-size:13px}
+  .power-panel {grid-template-columns: minmax(128px,1fr) minmax(95px,.85fr)}
+  .power-panel .power-stepper button {width:30px}
+  .power-input {width:61px}
+}

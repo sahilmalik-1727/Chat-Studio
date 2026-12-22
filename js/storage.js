@@ -148,7 +148,10 @@
     check([width,height].every(n => Number.isInteger(n) && n >= 1 && n <= 8192)
       && width * height <= 33554432, 'screen size');
     check(typeof live === 'boolean' && typeof cutout === 'boolean', 'status bar');
-    return {width, height, live, manualTime: time(manualTime), cutout};
+    const {battery = 67, batteryStarted = 0} = value;
+    check(Number.isInteger(battery) && battery >= 0 && battery <= 100, 'battery percentage');
+    check(Number.isSafeInteger(batteryStarted) && batteryStarted >= 0, 'battery clock');
+    return {width, height, live, manualTime: time(manualTime), cutout, battery, batteryStarted};
   }
 
   // Build a fresh object from recognized fields. Never merge uploaded objects into live state.
