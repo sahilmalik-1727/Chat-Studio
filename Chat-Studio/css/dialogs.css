@@ -1,0 +1,57 @@
+/* Native dialogs provide focus containment, Escape and focus restoration. */
+body:has(dialog[open]) { overflow: hidden; }
+.studio-modal {
+  border: 0; padding: 24px; margin: auto; width: min(438px, calc(100vw - 24px)); max-width: none;
+  max-height: calc(100dvh - 24px); overflow: auto; overscroll-behavior: contain;
+  border-radius: 17px; background: white; color: var(--ink); box-shadow: 0 17px 65px #082b2350;
+}
+.studio-modal::backdrop { background: #0b201c73; }
+.modal-title, .modal-actions, .profile-picture, .photo-options, .two-fields, .attached, .delete { display: flex; align-items: center; gap: 12px; }
+.modal-title { justify-content: space-between; margin-bottom: 19px; }
+.modal-title .icon-btn { margin: -5px -6px -5px 0; }
+.modal-body { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.modal-actions { justify-content: flex-end; margin-top: 6px; gap: 9px; }
+.studio-modal .detail, .guide p { color: #4e625c; font-size: 14.5px; line-height: 1.55; }
+.field { display: grid; gap: 7px; font-size: 13.5px; font-weight: 600; min-width: 0; }
+.field input, .field textarea, .field select {
+  width: 100%; min-width: 0; background: white; font-size: 14px; font-weight: 400; border: 1px solid var(--stroke); border-radius: 8px; padding: 9px 11px; min-height: 42px;
+}
+.field textarea { resize: vertical; }
+.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px var(--wash); }
+.two-fields > * { flex: 1; }
+.field-note { font-size: 13px; color: var(--muted); margin-top: -6px; }
+.issue { color: var(--danger); margin-top: 12px; }
+.profile-picture { gap: 20px; margin-bottom: 4px; }
+.profile-picture .big { width: 92px; height: 92px; font-size: 34px; }
+.profile-picture .big img { display: block; }
+.photo-options { justify-content: center; margin-top: 9px; font-size: 13px; font-weight: 600; }
+.photo-options .adjust { color: var(--deep); }
+.remove, .delete { color: var(--danger); font-weight: 600; }
+.attached img { width: 70px; height: 46px; object-fit: cover; border-radius: 6px; }
+.delete { margin-right: auto; gap: 5px; padding: 8px 0; }
+.wall-options, .theme-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.wall-options button { text-align: center; font-size: 13px; font-weight: 500; }
+.wall-options button span { display: grid; place-items: center; height: 88px; background-color: #eef2f1; border-radius: 9px; margin: 3px 2px 8px; background-position: center; background-size: cover; }
+.wall-options [aria-pressed=true] span { box-shadow: 0 0 0 2px white, 0 0 0 4px var(--green); }
+.theme-options { grid-template-columns: 1fr 1fr; }
+.theme-options button { border-radius: 9px; display: flex; gap: 7px; align-items: center; justify-content: center; height: 42px; border: 1px solid var(--stroke); }
+.theme-options [aria-pressed=true] { background: var(--wash); border-color: var(--green); color: var(--deep); }
+.emoji-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; }
+.emoji-grid button { height: 40px; font-size: 23px; border-radius: 7px; }
+.screen-menu button { display: flex; width: 100%; align-items: center; gap: 10px; padding: 12px 8px; border-radius: 8px; }
+.emoji-grid button:hover, .screen-menu button:hover { background: var(--wash); }
+.screen-menu .clear-from-chat { color: var(--danger); margin-top: 5px; border-top: 1px solid var(--line); }
+.screen-menu .clear-from-chat:hover { background: #fff2f2; }
+.guide h3 { margin: 15px 0 4px; font-size: 15px; }
+.guide p + p { margin-top: 9px; }
+.guide button { margin: 20px 0 0 auto; padding-inline: 20px; }
+@media (max-width: 425px) {
+  .studio-modal { padding: 17px; }
+  .modal-actions { flex-wrap: wrap; }
+  .modal-actions .btn { padding: 0 10px; font-size: 13px; }
+  .delete { font-size: 13px; }
+  .delete .glyph { display: none; }
+  .field input, .field textarea, .field select { padding: 8px; }
+  .emoji-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .wall-options { gap: 5px; }
+}

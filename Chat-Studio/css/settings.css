@@ -1,0 +1,100 @@
+/* Shared controls below both phone displays. */
+#screen-settings {
+  grid-column: 1 / -1; display: grid; grid-template-columns: 1.18fr 1fr;
+  background: #fff; border: 1px solid #dde4e2; border-radius: 17px;
+  box-shadow: 0 2px 5px rgb(22 45 36 / 3.5%); padding: 21px var(--card-pad) 24px;
+  gap: var(--gap); scroll-margin-block: 16px; min-width: 0;
+}
+#screen-settings h2 { font-size: 17px; letter-spacing: -.32px; }
+#screen-settings input, #screen-settings select { font-variant-numeric: tabular-nums; }
+.size-settings, .status-settings { min-width: 0; }
+.setting-head, .size-fields, .clock-fields, .pixel-field, .switch-label { display: flex; align-items: center; gap: 10px; }
+.setting-head { justify-content: space-between; min-height: 31px; margin-bottom: 13px; }
+.setting-head select {
+  font-size: 13px; font-weight: 550; background: #f5f8f7; padding: 5px 8px; height: 32px; cursor: pointer;
+  border: 1px solid var(--stroke); border-radius: 8px; color: #31443c; max-width: 100%;
+}
+.size-fields, .clock-fields { align-items: flex-end; }
+.size-fields > label, .phone-time, .battery-options { display: grid; flex: 1; min-width: 0; gap: 5px; }
+.size-fields label, .clock-fields { font-size: 13px; color: #52625b; font-weight: 550; }
+.pixel-field, #status-time {
+  background: #fff; border: 1px solid var(--stroke); border-radius: 9px;
+  height: 40px; padding: 0 12px; font-size: 14px; min-width: 0; width: 100%; font-weight: 500; color: var(--ink);
+}
+.pixel-field input { flex: 1; width: 100%; min-width: 0; border: none; background: transparent; padding: 0; outline: none; appearance: textfield; }
+.pixel-field input::-webkit-inner-spin-button, .pixel-field input::-webkit-outer-spin-button { appearance: none; }
+.pixel-field span { font-size: 12px; color: var(--muted); font-weight: 400; }
+.pixel-field:focus-within, #status-time:focus { outline: 0; border-color: var(--green); box-shadow: 0 0 0 3px var(--wash); }
+#apply-size { margin-left: 5px; }
+#swap-size { height: 40px; width: 29px; flex: none; }
+.status-settings { padding-left: var(--gap); border-left: 1px solid var(--line); }
+.switch-label { white-space: nowrap; color: #3d5048; font-size: 13px; font-weight: 500; cursor: pointer; gap: 8px; }
+.switch-label input { margin: 0; cursor: pointer; width: 16px; height: 16px; accent-color: var(--green); }
+#clock-live { position: relative; appearance: none; width: 33px; height: 20px; border-radius: 12px; background: #899893; }
+#clock-live::after { content: ""; position: absolute; inset: 3px auto auto 3px; background: #fff; width: 14px; height: 14px; border-radius: 50%; }
+#clock-live:checked { background: var(--green); }
+#clock-live:checked::after { left: 16px; }
+.clock-fields { justify-content: space-between; gap: 18px; }
+.live-label { height: 40px; }
+.phone-time { min-width: 135px; max-width: 190px; flex: 1.3; }
+.battery-options { flex: .85; min-width: 85px; max-width: 128px; }
+#reset-battery { justify-content: space-between; color: var(--ink); padding-inline: 12px; gap: 9px; font-size: 14px; }
+#reset-battery .glyph { color: var(--green); }
+@media (min-width: 981px) {
+  .workspace { row-gap: 21px; }
+  .editor { min-height: 618px; }
+  .short-output .editor { grid-column: 1; grid-row: 1 / 3; }
+  .short-output #screen-settings { grid-column: 2 / -1; grid-template-columns: minmax(0,1fr); gap: 18px; }
+  .short-output .status-settings { padding: 17px 0 0; border: 0; border-top: 1px solid var(--line); }
+  .short-output .phone-time { max-width: none; }
+  .short-output .battery-options { max-width: 150px; }
+  .short-output { grid-template-rows: auto 1fr; }
+}
+@media (max-width: 1100px) {
+  .top-actions { gap: 9px; }
+  #save-state { padding-right: 12px; }
+  .clock-fields { gap: 11px; }
+}
+@media (max-width: 980px) {
+  #screen-settings { grid-template-columns: 1fr 1fr; margin-top: 13px; gap: 18px; }
+  .status-settings { padding-left: 18px; }
+  .size-fields { gap: 6px; }
+  .pixel-field, #status-time { padding-inline: 8px; gap: 3px; }
+  #apply-size { margin-left: 0; padding-inline: 10px; font-size: 13px; }
+  .clock-fields { gap: 8px; }
+  .phone-time { min-width: 122px; }
+  .battery-options { min-width: 74px; }
+  #reset-battery { padding-inline: 8px; gap: 5px; }
+  #jump-settings span { display: none; }
+  .live-label { gap: 5px; }
+  .workspace { grid-template-rows: 42px auto auto; }
+}
+@media (max-width: 767px) {
+  #screen-settings { grid-template-columns: minmax(0,1fr); }
+  .status-settings { padding: 16px 0 0; border: 0; border-top: 1px solid var(--line); }
+  .phone-time { max-width: none; }
+}
+@media (max-width: 680px) {
+  #screen-settings { margin-top: 3px; padding: 16px 15px 18px; }
+  #screen-settings h2 { font-size: 16px; }
+  .setting-head { gap: 6px; margin-bottom: 10px; }
+  .setting-head select { font-size: 12.5px; min-width: 0; padding: 2px 5px; }
+  #jump-settings, #help { padding: 0 5px; }
+  .size-fields { flex-wrap: wrap; }
+  .size-fields > label { flex-basis: 35%; }
+  #apply-size { margin-top: 5px; width: 100%; font-size: 14px; }
+  .clock-fields { gap: 8px 14px; flex-wrap: wrap; }
+  .phone-time { min-width: 123px; }
+  .battery-options { min-width: 76px; }
+}
+@media (max-width: 380px) {
+  #screen-settings { padding-inline: 12px; }
+  .clock-fields { display: grid; grid-template-columns: 1fr 90px; }
+  .live-label { grid-row: 2; height: 28px; }
+  .battery-options { grid-row: 1; grid-column: 2; }
+  .switch-label { font-size: 12px; gap: 5px; }
+  .top-actions { gap: 2px; }
+  .brand { gap: 4px; }
+  .brand img { width: 27px; height: 27px; }
+  h1 { font-size: 18px; }
+}

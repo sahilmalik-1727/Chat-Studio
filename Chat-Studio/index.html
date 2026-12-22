@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f8">
+  <meta name="description" content="Create and save two sides of a simulated WhatsApp conversation, offline.">
+  <title>Chat Studio • WhatsApp simulator</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/studio.css">
+  <link rel="stylesheet" href="css/settings.css">
+  <link rel="stylesheet" href="css/screen.css" id="screen-styles">
+  <link rel="stylesheet" href="css/dialogs.css">
+  <link rel="stylesheet" href="css/crop.css">
+  <script defer src="js/icons.js"></script>
+  <script defer src="assets/embedded.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/crop.js"></script>
+  <script defer src="js/capture.js"></script>
+  <script defer src="js/chat.js"></script>
+  <script defer src="js/settings.js"></script>
+  <script defer src="js/dialogs.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="container top-inner">
+      <div class="brand">
+        <img width="41" height="41" src="assets/mark.svg" alt="">
+        <h1>Chat Studio</h1>
+        <span class="subtitle">WhatsApp simulator</span>
+      </div>
+      <div class="top-actions">
+        <span id="save-state" role="status"></span>
+        <button class="btn subtle" id="jump-settings" aria-label="Screen settings" title="Screenshot size and status bar">
+          <span data-icon="SlidersHorizontal"></span><span>Screen settings</span>
+        </button>
+        <button id="help" class="btn subtle" title="How to use Chat Studio" aria-label="Help">
+          <span data-icon="CircleHelp"></span><span>Help</span>
+        </button>
+        <div class="project-control">
+          <button class="btn outline" id="project" aria-expanded="false" aria-controls="project-menu">
+            <span data-icon="FolderOpen"></span>Project<span data-icon="ChevronDown" data-size="15"></span>
+          </button>
+          <div class="popover" id="project-menu" hidden>
+            <button data-project="export"><span data-icon="FileDown"></span>Save project file</button>
+            <button data-project="import"><span data-icon="FileUp"></span>Open project file</button>
+            <hr>
+            <button data-project="new"><span data-icon="FilePlus2"></span>New chat</button>
+            <button data-project="demo"><span data-icon="RotateCcw"></span>Restore example</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <noscript>This offline editor needs JavaScript. Enable it and reopen index.html.</noscript>
+  <main class="workspace container" id="workspace" aria-label="Chat workspace" inert>
+    <section class="editor" aria-labelledby="editor-title">
+      <div class="section-head">
+        <h2 id="editor-title">Chat editor</h2>
+        <button type="button" class="btn clear-chat" id="clear"><span data-icon="Trash2" data-size="16"></span>Clear chat</button>
+      </div>
+      <div class="panel">
+        <div class="date-box">
+          <div class="label-line">
+            <label for="chat-date">Chat date</label>
+            <button id="today">Today</button>
+          </div>
+          <div class="date-control">
+            <span data-icon="CalendarDays"></span>
+            <span id="pretty-date"></span>
+            <span data-icon="ChevronDown" data-size="16"></span>
+            <input type="date" min="0001-01-01" max="9999-12-31" id="chat-date" required>
+          </div>
+        </div>
+        <div id="writers"></div>
+      </div>
+      <div class="editor-tip">
+        <span data-icon="MousePointerClick" data-size="17"></span>
+        <span>Click a message to edit or delete it.</span>
+      </div>
+    </section>
+    <nav class="view-switch" aria-label="Choose chat preview">
+      <button aria-pressed="true" data-switch="0">Sender view</button>
+      <button aria-pressed="false" data-switch="1">Receiver view</button>
+    </nav>
+    <section class="preview" id="preview0" aria-label="Sender view"></section>
+    <section class="preview" id="preview1" aria-label="Receiver view"></section>
+    <section id="screen-settings" aria-label="Screen settings">
+      <form class="size-settings" id="size-form">
+        <div class="setting-head">
+          <h2>Screenshot size</h2>
+          <select id="size-preset" aria-label="Screen size preset">
+            <option value="custom">Custom size</option>
+            <option value="1080x1920" selected>1080 × 1920</option>
+            <option value="1080x2340">1080 × 2340</option>
+            <option value="1080x2400">1080 × 2400</option>
+            <option value="1440x3200">1440 × 3200</option>
+            <option value="720x1280">720 × 1280</option>
+            <option value="1080x1080">1080 × 1080</option>
+          </select>
+        </div>
+        <div class="size-fields">
+          <label>Width <span class="pixel-field"><input type="number" id="output-width" value="1080" min="1" max="8192" required inputmode="numeric" aria-label="Width in pixels"><span>px</span></span></label>
+          <button class="icon-btn" id="swap-size" type="button" title="Swap width and height" aria-label="Swap width and height">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18l-4-4M21 17H3l4 4"/></svg>
+          </button>
+          <label>Height <span class="pixel-field"><input type="number" id="output-height" value="1920" min="1" max="8192" required inputmode="numeric" aria-label="Height in pixels"><span>px</span></span></label>
+          <button class="btn primary" type="submit" id="apply-size">Apply size</button>
+        </div>
+      </form>
+      <div class="status-settings">
+        <div class="setting-head">
+          <h2>Status bar</h2>
+          <label class="switch-label"><input id="show-camera" type="checkbox" checked>Camera cutout</label>
+        </div>
+        <div class="clock-fields">
+          <label class="phone-time">Phone time<input type="time" id="status-time" required step="60"></label>
+          <label class="switch-label live-label"><input type="checkbox" role="switch" id="clock-live" checked>Live time</label>
+          <div class="battery-options">
+            <span>Battery</span>
+            <button type="button" id="reset-battery" class="btn outline" title="Reset the simulated battery to 67%" aria-label="Reset battery to 67 percent">
+              <span id="battery-level">67%</span><span data-icon="RotateCcw" data-size="15"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

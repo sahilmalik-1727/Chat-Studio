@@ -1,0 +1,180 @@
+/* Scoped styles for the file-based crop editor. */
+dialog.photo-crop {
+  --photo-accent: #087f5b;
+  --photo-line: #dbe2e0;
+  position: fixed;
+  inset: 0;
+  width: min(422px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 22px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  border: 1px solid var(--photo-line);
+  border-radius: 14px;
+  color: #182822;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  box-shadow: 0 18px 64px rgb(8 30 24 / 20%);
+}
+
+dialog.photo-crop, .photo-crop * { box-sizing: border-box; }
+.photo-crop::backdrop { background: rgb(10 24 21 / 48%); }
+.photo-crop .photo-crop__head,
+.photo-crop .photo-crop__actions,
+.photo-crop .photo-crop__zoom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.photo-crop .photo-crop__head h2 {
+  margin: 0 auto 0 0;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.4px;
+  overflow-wrap: anywhere;
+}
+
+.photo-crop > p {
+  margin: 4px 0 16px;
+  color: #536761;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.photo-crop button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 15px;
+  color: #294139;
+  background: #fff;
+  border: 1px solid var(--photo-line);
+  border-radius: 8px;
+  box-shadow: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.photo-crop button.photo-crop__close {
+  flex: 0 0 34px;
+  padding: 0;
+  margin: -3px -5px -3px 0;
+  min-height: 34px;
+  border-color: transparent;
+}
+
+.photo-crop button.photo-crop__reset {
+  margin-right: auto;
+  padding: 0 6px;
+  border-color: transparent;
+}
+
+.photo-crop button:hover { background: #f1f6f4; }
+.photo-crop button.photo-crop__apply {
+  background: var(--photo-accent);
+  border-color: transparent;
+  color: #fff;
+}
+
+.photo-crop button.photo-crop__apply:hover { background: #06684b; }
+.photo-crop :focus-visible {
+  outline: 3px solid var(--photo-accent);
+  outline-offset: 2px;
+}
+
+.photo-crop button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.photo-crop__frame {
+  position: relative;
+  width: min(100%, calc(var(--photo-ratio) * min(47vh, 430px)));
+  width: min(100%, calc(var(--photo-ratio) * min(47dvh, 430px)));
+  aspect-ratio: var(--photo-ratio);
+  overflow: hidden;
+  margin: auto;
+  background: #f1f4f3;
+  border-radius: 8px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.photo-crop__frame canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.photo-crop__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(10 24 21 / 15%);
+}
+
+.photo-crop__frame.is-round::after {
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px #fff, 0 0 0 500px rgb(9 20 23 / 59%);
+}
+
+.photo-crop__frame.is-moving { cursor: grabbing; }
+.photo-crop__frame.is-moving::after {
+  background:
+    linear-gradient(to right, transparent calc(100% - 1px), #ffffff80 0) 0 0 / 33.333% 100%,
+    linear-gradient(to bottom, transparent calc(100% - 1px), #ffffff80 0) 0 0 / 100% 33.333%;
+}
+
+.photo-crop .photo-crop__zoom {
+  gap: 12px;
+  margin: 14px 0 18px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.photo-crop__zoom span {
+  min-width: 4ch;
+  color: #536761;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.photo-crop__zoom input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  accent-color: var(--photo-accent);
+}
+
+@media (max-width: 380px), (max-height: 480px) {
+  dialog.photo-crop { padding: 14px; }
+  .photo-crop .photo-crop__actions { gap: 5px; flex-wrap: wrap; }
+  .photo-crop .photo-crop__zoom { margin: 8px 0; }
+  .photo-crop button { font-size: 13px; padding: 0 9px; }
+  .photo-crop button.photo-crop__reset { padding: 0 2px; }
+  .photo-crop > p { margin: 4px 0 10px; }
+}

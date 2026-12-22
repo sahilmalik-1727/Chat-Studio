@@ -1,0 +1,10 @@
+The built-in image generation tool created fictional demo photos. The two wallpapers were supplied separately.
+
+coast.jpg
+Use case: photorealistic-natural. One landscape travel photograph for a sample photo message in an offline chat prototype. 16:9 wide photo overlooking a pastel Italian coastal village at golden hour, inspired by Manarola on the Cinque Terre, the rich turquoise blue Mediterranean fills the lower left curving into the distance, a lush steep rocky cliff with picturesque closely packed peach, yellow, pink houses illuminated in warm golden sunlight dominates the center and right. Delicate bright peach clouds high above hazy blue mountains, sparkling reflections and a couple of tiny white boats. Breathtaking color, very clear and legible even at small sizes. Looks like a beautiful photo a friend took on holiday. Full bleed, no borders, no text, no people, no overlays.
+
+avatar0.jpg
+Use case: photorealistic-natural. Square, full-bleed casual profile photograph for a fictional chat participant. A friendly smiling 29-year-old man with short wavy dark brown hair, warm medium brown skin and a neatly trimmed short beard wearing a light sand-colored T-shirt. Candid outdoors on a day out, a softly blurred muted green park behind. Tight head and shoulders framing with face centered for tiny circular crop, natural afternoon light, true-to-life detail. No text, no border, no circle, no props.
+
+avatar1.jpg
+Use case: photorealistic-natural. Square full-bleed casual profile photograph of a fictional chat participant. A smiling 27-year-old woman with long wavy dark brunette hair and a sunlit warm olive complexion, wearing a simple white linen top, with an out-of-focus golden hour beach and soft blue sky behind her. Tight head and shoulders framing with her face centered for a small circular crop, three-quarter view looking at the camera, happy expressive candid smile. Warm natural light and realistic hair detail. No text, no border, no circle, no props.

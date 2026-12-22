@@ -1,0 +1,100 @@
+'use strict';
+
+// Layout and exported pixels are independent of browser zoom and window size.
+const phoneFrame = {width: 360, height: 640};
+
+// Snapshot only the requested viewport. The HTML inside a self-contained SVG
+// uses the browser's own line breaking and emoji rendering at export resolution.
+function saveFile(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+function screenCSS() {
+  try {
+    const sheet = document.getElementById('screen-styles').sheet;
+    return Array.from(sheet.cssRules, rule => rule.cssText).join('\n');
+  } catch {
+    // Chromium can disallow reading local file styleSheets from the CSSOM.
+    return window.offlineScreenCSS;
+  }
+}
+
+function snapshotDOM(screen) {
+  const copy = screen.cloneNode(false);
+  copy.style.cssText = 'width:100%;height:100%;margin:0;border-radius:0;';
+  const style = document.createElement('style');
+  style.textContent = screenCSS();
+  copy.append(style, screen.querySelector('.status-bar').cloneNode(true),
+    screen.querySelector('.contact-bar').cloneNode(true));
+  const wall = screen.querySelector('.wall').cloneNode(false);
+  const log = screen.querySelector('.history');
+  const clip = log.cloneNode(false);
+  clip.style.cssText = 'position:relative;overflow:hidden;';
+  const frame = log.getBoundingClientRect();
+  // DOM rectangles include the preview transform. Convert back to the same
+  // 1/64 CSS-pixel layout grid before placing bubbles in the exported view.
+  const scale = screen.getBoundingClientRect().width / phoneFrame.width;
+  const layout = n => Math.round(n / scale * 64) / 64 + 'px';
+  const nodes = log.querySelector('.conversation').children;
+  // Skip all off-screen items, even on a conversation containing thousands of messages.
+  let low = 0, high = nodes.length;
+  while (low < high) {
+    const mid = Math.floor((low + high) / 2);
+    if (nodes[mid].getBoundingClientRect().bottom < frame.top - 2) low = mid + 1;
+    else high = mid;
+  }
+  for (let i = low; i < nodes.length; i++) {
+    const node = nodes[i];
+    const box = node.getBoundingClientRect();
+    if (box.top > frame.bottom + 2) break;
+    if (node.classList.contains('empty')) continue;
+    const element = node.cloneNode(true);
+    element.removeAttribute('data-id');
+    Object.assign(element.style, {
+      position: 'absolute', margin: '0', maxWidth: 'none', left: layout(box.left - frame.left),
+      top: layout(box.top - frame.top), width: layout(box.width), height: layout(box.height)
+    });
+    clip.append(element);
+  }
+  const entry = screen.querySelector('.phone-compose').cloneNode(true);
+  const input = screen.querySelector('.inline-message');
+  const line = document.createElement('span');
+  line.className = 'inline-message';
+  line.dir = 'auto';
+  line.textContent = input.value || input.placeholder;
+  line.style.cssText = 'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+  if (!input.value) line.style.color = 'var(--soft)';
+  entry.querySelector('.inline-message').replaceWith(line);
+  wall.append(clip, entry);
+  copy.append(wall);
+  return new XMLSerializer().serializeToString(copy);
+}
+
+async function capturePNG(screen) {
+  const rect = screen.getBoundingClientRect();
+  if (!rect.width || !rect.height) throw new Error('Open the preview before saving it.');
+  const {width, height} = project.device;
+  const content = snapshotDOM(screen);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${phoneFrame.width} ${phoneFrame.height}"><foreignObject width="100%" height="100%">${content}</foreignObject></svg>`;
+  const image = new Image();
+  await new Promise((resolve, reject) => {
+    image.onload = resolve;
+    image.onerror = () => reject(new Error('Could not draw the screen. Try Chrome or Edge.'));
+    image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  });
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext('2d');
+  context.imageSmoothingQuality = 'high';
+  context.drawImage(image, 0, 0, width, height);
+  return new Promise((resolve, reject) => canvas.toBlob(blob =>
+    blob ? resolve(blob) : reject(new Error('Could not make a PNG.')), 'image/png'));
+}
