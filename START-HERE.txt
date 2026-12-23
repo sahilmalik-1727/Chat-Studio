@@ -1,0 +1,7 @@
+Open Chat-Studio.html for local use. The time code uses the device clock.
+Enter the current code again for each download. Use the top right watermark button to remove the marks for the current page. Reload to lock again.
+Open a chat and choose full PDF, screenshot ZIP or chat HTML.
+For server-side entry checks, run node tools/serve.cjs from this folder with Node.js 20 or later.
+Open http://127.0.0.1:8765 in your browser. The server uses its own clock. Set TZ to your time zone before starting if needed.
+For hosting, expose only the running server through HTTPS on its own domain with HTTPS_ONLY=1. Keep the files and older versions private.
+The time code is predictable. Use separate account authentication for private data. Static pages can be modified, and saved files can be edited.

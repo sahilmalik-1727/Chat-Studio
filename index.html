@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="studio-locked" data-studio="Chat Studio">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,36 +7,52 @@
   <meta name="description" content="Create and save two sides of a simulated WhatsApp conversation, offline.">
   <title>Chat Studio • WhatsApp simulator</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/studio.css?v=5">
-  <link rel="stylesheet" href="css/settings.css?v=5">
-  <link rel="stylesheet" href="css/screen.css?v=5" id="screen-styles">
-  <link rel="stylesheet" href="css/dialogs.css?v=5">
-  <link rel="stylesheet" href="css/crop.css?v=5">
-  <script defer src="js/icons.js?v=5"></script>
-  <script defer src="js/battery.js?v=5"></script>
-  <script defer src="assets/embedded.js?v=5"></script>
-  <script defer src="js/storage.js?v=5"></script>
-  <script defer src="js/crop.js?v=5"></script>
-  <script defer src="js/capture.js?v=5"></script>
-  <script defer src="js/chat.js?v=5"></script>
-  <script defer src="js/settings.js?v=5"></script>
-  <script defer src="js/dialogs.js?v=5"></script>
-  <script defer src="js/threads.js?v=5"></script>
-  <script defer src="js/calls.js?v=5"></script>
-  <script defer src="js/actions.js?v=5"></script>
-  <script defer src="js/attachments.js?v=5"></script>
-  <script defer src="js/home.js?v=5"></script>
-  <script defer src="js/downloads.js?v=5"></script>
-  <script defer src="js/chat-html.js?v=5"></script>
-  <script defer src="js/full-chat.js?v=5"></script>
-  <script defer src="js/app.js?v=5"></script>
-  <link rel="stylesheet" href="css/battery.css?v=5">
-  <link rel="stylesheet" href="css/conversations.css?v=5">
-  <link rel="stylesheet" href="css/attachments.css?v=5">
-  <link rel="stylesheet" href="css/home.css?v=5">
-  <link rel="stylesheet" href="css/workbench.css?v=5">
+  <link rel="stylesheet" href="css/studio.css?v=6">
+  <link rel="stylesheet" href="css/settings.css?v=6">
+  <link rel="stylesheet" href="css/screen.css?v=6" id="screen-styles">
+  <link rel="stylesheet" href="css/dialogs.css?v=6">
+  <link rel="stylesheet" href="css/crop.css?v=6">
+  <script defer src="js/access.js?v=6"></script>
+  <script defer src="js/icons.js?v=6"></script>
+  <script defer src="js/battery.js?v=6"></script>
+  <script defer src="assets/embedded.js?v=6"></script>
+  <script defer src="js/storage.js?v=6"></script>
+  <script defer src="js/crop.js?v=6"></script>
+  <script defer src="js/capture.js?v=6"></script>
+  <script defer src="js/chat.js?v=6"></script>
+  <script defer src="js/settings.js?v=6"></script>
+  <script defer src="js/dialogs.js?v=6"></script>
+  <script defer src="js/threads.js?v=6"></script>
+  <script defer src="js/calls.js?v=6"></script>
+  <script defer src="js/actions.js?v=6"></script>
+  <script defer src="js/attachments.js?v=6"></script>
+  <script defer src="js/home.js?v=6"></script>
+  <script defer src="js/downloads.js?v=6"></script>
+  <script defer src="js/chat-html.js?v=6"></script>
+  <script defer src="js/full-chat.js?v=6"></script>
+  <script defer src="js/app.js?v=6"></script>
+  <link rel="stylesheet" href="css/battery.css?v=6">
+  <link rel="stylesheet" href="css/conversations.css?v=6">
+  <link rel="stylesheet" href="css/attachments.css?v=6">
+  <link rel="stylesheet" href="css/home.css?v=6">
+  <link rel="stylesheet" href="css/workbench.css?v=6">
+  <link rel="stylesheet" href="css/access.css?v=6">
 </head>
 <body>
+  <template id="studio-lock">
+    <dialog class="access-dialog" aria-labelledby="access-title">
+      <form method="post" action="/unlock" autocomplete="off" novalidate>
+        <div class="access-brand"><img src="assets/mark.svg" alt="">Chat Studio<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg></div>
+        <h2 id="access-title">You do not have access</h2>
+        <p>Enter your access code to open Chat Studio.</p>
+        <label for="access-code">Access code</label>
+        <input type="password" id="access-code" name="code" inputmode="numeric" maxlength="5" autocomplete="off" aria-describedby="access-error" autofocus required>
+        <div class="access-error" id="access-error" role="alert"></div>
+        <div class="access-actions"><button type="button" hidden>Cancel</button><button type="submit">Unlock Chat Studio</button></div>
+      </form>
+      <div class="access-by">Chat Studio by <strong>Sahil Malik</strong></div>
+    </dialog>
+  </template>
   <header class="top">
     <div class="container top-inner">
       <div class="brand">
@@ -66,6 +82,7 @@
             <button data-project="demo"><span data-icon="RotateCcw"></span>Restore example</button>
           </div>
         </div>
+        <button type="button" id="studio-watermark" title="Remove watermark" aria-label="Remove watermark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg><span>Remove watermark</span></button>
       </div>
     </div>
   </header>

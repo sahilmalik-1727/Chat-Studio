@@ -110,7 +110,8 @@ function sendMessage(side, field) {
   field.focus({preventScroll:true});
 }
 
-async function exportView(side) {
+function exportView(side){return StudioAccess.requireDownload(()=>saveCurrentScreen(side));}
+async function saveCurrentScreen(side) {
   const button = $('.save-shot', $('#preview'+side));
   if (button.disabled) return;
   if (!applyScreenSize()) return;
@@ -188,10 +189,11 @@ function projectAction(action) {
   if(action==='all-chats')return FullChat.allChats();
   const explanation = 'This replaces the current conversation and profiles. Save a project file first if you want to keep them.';
   if (action === 'export') {
-    try {
+    return StudioAccess.requireDownload(()=>{try {
       saveFile(ChatStore.toFile(project), 'chat-studio-' + project.date + '.json');
       notify('Project file ready');
     } catch (error) { notify(error.message); }
+    });
   } else if (action === 'import') {
     chooseFile('application/json,.json', async file => {
       const data = await ChatStore.fromFile(file);
@@ -277,7 +279,7 @@ async function startStudio() {
   screens.forEach(screen => observer.observe(screen.parentElement));
 }
 
-startStudio().catch(error => {
+StudioAccess.ready.then(startStudio).catch(error => {
   console.error(error);
   notify('Could not start. Extract the complete ZIP and reopen index.html.');
 });

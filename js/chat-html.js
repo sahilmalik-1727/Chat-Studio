@@ -91,5 +91,6 @@ function chatHTML(side) {
       .chat-screen .date-pill { margin-inline: auto; break-after: avoid; }
     }`;
   doc.head.append(style);
+  doc.body.insertAdjacentHTML('beforeend',StudioAccess.htmlMark());
   return new Blob(['<!doctype html>\n', doc.documentElement.outerHTML], {type:'text/html;charset=utf-8'});
 }

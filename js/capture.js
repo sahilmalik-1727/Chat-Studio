@@ -5,7 +5,8 @@ const phoneFrame = {width: 360, height: 640};
 
 // Snapshot only the requested viewport. The HTML inside a self-contained SVG
 // uses the browser's own line breaking and emoji rendering at export resolution.
-function saveFile(blob, filename) {
+function saveFile(blob,filename){return StudioAccess.deliver(()=>saveBlob(blob,filename));}
+function saveBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
@@ -119,6 +120,7 @@ async function renderPhone(content, {width,height}, frame, type) {
   const context = canvas.getContext('2d');
   context.imageSmoothingQuality = 'high';
   context.drawImage(image, 0, 0, width, height);
+  StudioAccess.markCanvas(context);
   return new Promise((resolve, reject) => canvas.toBlob(blob => {
     canvas.width = canvas.height = 1;
     if (blob && blob.type === type) resolve(blob);

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="studio-locked" data-studio="Chat Studio">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -708,6 +708,7 @@ dialog.photo-crop, .photo-crop * { box-sizing: border-box; }
   
   
   
+  
   <style>
 /* Workspace controls only. The saved PNG uses the phone's own status bar. */
 .power-panel,.studio-credit {
@@ -1168,8 +1169,77 @@ dialog.photo-crop, .photo-crop * { box-sizing: border-box; }
 @media(max-width:680px){.full-formats button{height:44px}.full-save{margin-bottom:12px}}
 
 </style>
+  <style>
+/* Shared code prompts, header control and editor markings. */
+html[data-studio]{--access:#007957;--access-bg:#e2f5ee;--access-deep:#00583d;--access-ink:#172b25}
+html[data-studio="Mail Studio"]{--access:#2754de;--access-bg:#e8efff;--access-deep:#1742c2;--access-ink:#16223d}
+html.studio-locked{background-color:#f5f8fa;background-image:radial-gradient(#5f79851b .9px,transparent 1px);background-size:19px 19px;min-height:100%}
+html.studio-locked body{margin:0;min-height:100dvh}
+html.studio-locked body>:not(.access-dialog):not(noscript){display:none!important}
+html.studio-locked .access-dialog::backdrop{background:transparent}
+.access-dialog,.access-dialog *{box-sizing:border-box}
+.access-dialog{padding:0!important;background:#fff;color:var(--access-ink);border:1px solid #dde4e6;border-radius:22px;width:min(406px,calc(100vw - 34px));max-width:none;max-height:calc(100dvh - 30px);overflow:auto;margin:auto;box-shadow:0 18px 65px #12373315,0 3px 10px #24395209;font:14px/1.5 "Segoe UI",Arial,sans-serif;text-align:left;color-scheme:light}
+.access-dialog::backdrop{background:#10252680;backdrop-filter:blur(3px)}
+.access-dialog form{display:block;margin:0;padding:30px}
+.access-brand{display:flex;align-items:center;gap:9px;color:var(--access-ink);font-size:18px;font-weight:700;letter-spacing:-.65px;margin-bottom:25px}
+.access-brand img{width:32px;height:32px;display:block}
+.access-brand svg{margin-left:auto;width:19px;height:19px;color:var(--access)}
+.access-dialog h2{font-size:24px;font-weight:680;letter-spacing:-.82px;margin:0 0 7px;line-height:1.25}
+.access-dialog p{font:14px/1.5 "Segoe UI",Arial,sans-serif;color:#627071;margin:0 0 22px}
+.access-dialog label{display:block;font-size:13px;font-weight:630;margin:0 0 7px}
+.access-dialog input{display:block;width:100%;height:50px;letter-spacing:9px;border:1px solid #cdd7db;border-radius:10px;outline:none;color:var(--access-ink);padding:0 15px;font:22px "Segoe UI",Arial,sans-serif;letter-spacing:8px;background:#fff;text-align:center;margin:0}
+.access-dialog input:focus{border-color:var(--access);box-shadow:0 0 0 3px var(--access-bg)}
+.access-dialog input[aria-invalid]{border-color:#ba4045;box-shadow:0 0 0 3px #fff0f0}
+.access-error{min-height:21px;font-size:12.5px;margin:6px 0;color:#b0222c}
+.access-actions{display:flex;gap:10px}
+.access-dialog button{border:none;cursor:pointer;background:var(--access);color:white;border-radius:10px;height:45px;flex:1;justify-content:center;align-items:center;font:600 14px "Segoe UI",Arial,sans-serif;padding:0 10px}
+.access-dialog button[hidden]{display:none!important}
+.access-dialog button:hover{background:var(--access-deep)}
+.access-dialog button[type="button"]{background:#eef2f3;color:#485955;flex:0 1 85px}
+.access-dialog button:disabled{opacity:.6}
+.access-dialog :focus-visible{outline-offset:2px}
+.access-dialog .access-by{text-align:center;color:#687877;border-top:1px solid #e9edee;background:#f9fbfb;padding:14px;font-size:12px}
+.access-dialog .access-by strong{font-weight:650;color:#3f5353}
+.access-confirm .access-by{display:none}
+.access-confirm .access-brand{margin-bottom:20px}
+.access-confirm h2{font-size:22px}
+html.studio-stamped:not(.studio-locked) body::after,
+html.studio-stamped:not(.studio-locked) dialog[open]:not(.access-dialog)::after{
+ content:"";position:fixed;z-index:2147483645;inset:0;background-image:var(--studio-mark);background-repeat:repeat;
+ pointer-events:none;user-select:none;opacity:.8;print-color-adjust:exact;-webkit-print-color-adjust:exact
+}
+html.studio-stamped dialog[open]:not(.access-dialog)::after{position:absolute}
+#studio-watermark{display:inline-flex;gap:7px;align-items:center;justify-content:center;padding:0 12px;height:38px;flex-shrink:0;background:var(--access-bg);border:1px solid transparent;color:var(--access-deep);border-radius:9px;font-weight:620;font-size:13px;white-space:nowrap}
+#studio-watermark svg{width:17px;height:17px;flex:none}
+#studio-watermark:hover{border-color:var(--access)}
+#studio-watermark.stamp-off{background:white;border-color:#dae3e0;color:#50615e}
+.top-inner .top-actions{gap:10px}
+.mast .mast-inner{grid-template-columns:1fr auto minmax(max-content,1fr)}
+@media(max-width:1220px){.utilities #save-status{display:none}.top .subtitle{display:none}}
+@media(max-width:1010px){.top #save-state{display:none}.mast .mast-inner{grid-template-columns:1fr auto auto;column-gap:12px}}
+@media(max-width:890px){.utilities #studio-watermark span{display:none}.utilities #studio-watermark{width:36px;padding:0}}
+@media(max-width:765px){.top #studio-watermark span{display:none}.top #studio-watermark{width:35px;padding:0}.top-inner .top-actions{gap:5px}}
+@media(max-width:440px){.access-dialog form{padding:24px}.access-dialog h2{font-size:22px}.top .top-actions #project{width:34px;font-size:0;gap:0;padding:0}.top #project>.glyph:first-child{display:block}.top #project>.glyph:last-child{display:none}.top .brand{font-size:16px}.mast .utilities{gap:4px}.mast .utilities .secondary svg:first-child{display:none}}
+@media(max-width:352px){.mast .brand{font-size:16px}.mast .utilities .secondary{font-size:12px;padding:0 6px}.top .brand h1{font-size:16px}.top .brand img{width:24px;height:24px}.top #jump-settings,.top #help{padding:0 3px}.top .top-actions{gap:3px}}
+
+
+</style>
 </head>
 <body>
+  <template id="studio-lock">
+    <dialog class="access-dialog" aria-labelledby="access-title">
+      <form method="post" action="/unlock" autocomplete="off" novalidate>
+        <div class="access-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik0yNCAxM2g2LjhjNi42IDAgMTIgNS40IDEyIDEydi43YzAgMy4zLTEuMyA2LjMtMy41IDguNUw0MSA0MWwtNy44LTMuMmMtLjguMi0xLjYuMi0yLjQuMkgyNGMtNi42IDAtMTItNS40LTEyLTEydi0xYzAtNi42IDUuNC0xMiAxMi0xMloiIGZpbGw9IiM1NWQ5OTUiLz4KPHBhdGggZD0iTTE1LjQgMmg0LjJDMjcuNiAyIDM0IDguMyAzNCAxNi4yUzI3LjYgMzAuNCAxOS42IDMwLjRoLTQuMmMtMSAwLTIuMS0uMS0zLjEtLjNsLTkuNyA0IDIuMS04LjhBMTQgMTQgMCAwIDEgMSAxNi4yQzEgOC4zIDcuNCAyIDE1LjQgMloiIGZpbGw9IiMwMDg3NjEiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KPHBhdGggZD0ibTkuNyAxNi40IDMuOCAzLjggNy45LTguMW0tMi44IDYuMiAxLjkgMS45IDcuOC04LjEiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" alt="">Chat Studio<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg></div>
+        <h2 id="access-title">You do not have access</h2>
+        <p>Enter your access code to open Chat Studio.</p>
+        <label for="access-code">Access code</label>
+        <input type="password" id="access-code" name="code" inputmode="numeric" maxlength="5" autocomplete="off" aria-describedby="access-error" autofocus required>
+        <div class="access-error" id="access-error" role="alert"></div>
+        <div class="access-actions"><button type="button" hidden>Cancel</button><button type="submit">Unlock Chat Studio</button></div>
+      </form>
+      <div class="access-by">Chat Studio by <strong>Sahil Malik</strong></div>
+    </dialog>
+  </template>
   <header class="top">
     <div class="container top-inner">
       <div class="brand">
@@ -1199,6 +1269,7 @@ dialog.photo-crop, .photo-crop * { box-sizing: border-box; }
             <button data-project="demo"><span data-icon="RotateCcw"></span>Restore example</button>
           </div>
         </div>
+        <button type="button" id="studio-watermark" title="Remove watermark" aria-label="Remove watermark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg><span>Remove watermark</span></button>
       </div>
     </div>
   </header>
@@ -1277,6 +1348,143 @@ dialog.photo-crop, .photo-crop * { box-sizing: border-box; }
   <footer class="studio-credit"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik0yNCAxM2g2LjhjNi42IDAgMTIgNS40IDEyIDEydi43YzAgMy4zLTEuMyA2LjMtMy41IDguNUw0MSA0MWwtNy44LTMuMmMtLjguMi0xLjYuMi0yLjQuMkgyNGMtNi42IDAtMTItNS40LTEyLTEydi0xYzAtNi42IDUuNC0xMiAxMi0xMloiIGZpbGw9IiM1NWQ5OTUiLz4KPHBhdGggZD0iTTE1LjQgMmg0LjJDMjcuNiAyIDM0IDguMyAzNCAxNi4yUzI3LjYgMzAuNCAxOS42IDMwLjRoLTQuMmMtMSAwLTIuMS0uMS0zLjEtLjNsLTkuNyA0IDIuMS04LjhBMTQgMTQgMCAwIDEgMSAxNi4yQzEgOC4zIDcuNCAyIDE1LjQgMloiIGZpbGw9IiMwMDg3NjEiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KPHBhdGggZD0ibTkuNyAxNi40IDMuOCAzLjggNy45LTguMW0tMi44IDYuMiAxLjkgMS45IDcuOC04LjEiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" alt="" width="24" height="24"><b>Chat Studio</b> by <strong>Sahil Malik</strong></footer>
   <div id="toast" role="status" aria-live="polite" hidden></div>
 
+<script>
+'use strict';
+const StudioAccess = (() => {
+  const root=document.documentElement;
+  const hosted=root.hasAttribute('data-hosted');
+  const label=root.dataset.studio+' by Sahil Malik';
+  const control=document.getElementById('studio-watermark');
+  const template=document.getElementById('studio-lock');
+  let active=null, job=false, ticket=false, marks=true, attempts=0, waitUntil=0;
+  const tile=`<svg xmlns="http://www.w3.org/2000/svg" width="210" height="119">
+    <text x="105" y="60" text-anchor="middle" transform="rotate(-26 105 60)" font-family="Arial,sans-serif" font-weight="bold" font-size="12" letter-spacing=".15" fill="#1b3440" fill-opacity=".18" stroke="white" stroke-opacity=".28" stroke-width=".75" paint-order="stroke">${label}</text></svg>`;
+  const pattern='url("data:image/svg+xml;base64,'+btoa(tile)+'")';
+  root.style.setProperty('--studio-mark',pattern);
+  function setMarks(enabled){
+    marks=enabled;
+    root.classList.toggle('studio-stamped',enabled);
+    const text=enabled?'Remove watermark':'Restore watermark';
+    control.querySelector('span').textContent=text;
+    control.setAttribute('aria-label',text);
+    control.title=text;
+    control.classList.toggle('stamp-off',!enabled);
+  }
+  function htmlMark(){
+    if(!marks)return '';
+    return `<div aria-hidden="true" class="studio-export-mark" style='pointer-events:none;position:fixed;inset:0;z-index:2147483646;background-image:${pattern};background-repeat:repeat;print-color-adjust:exact;-webkit-print-color-adjust:exact'></div>`;
+  }
+  function markCanvas(ctx){
+    if(!marks)return;
+    const {width,height}=ctx.canvas;
+    const web=document.body.classList.contains('desktop-mode');
+    const step=width/(web?5.2:1.84);
+    const spacing=step*.56;
+    ctx.save();
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font='bold '+step*.059+'px Arial, sans-serif';
+    ctx.lineWidth=step*.005;
+    ctx.strokeStyle='rgba(255,255,255,.32)';
+    ctx.fillStyle='rgba(11,33,47,.21)';
+    const rows=Math.max(1,Math.round(height/spacing));
+    for(let row=0;row<rows;row++){
+      const y=(row+.5)*height/rows;
+      for(let x=(row%2?.36:.54)*step;x<width;x+=step){
+        ctx.save();ctx.translate(x,y);ctx.rotate(-26*Math.PI/180);
+        ctx.strokeText(label,0,0);ctx.fillText(label,0,0);ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+  async function verify(value){
+    if(hosted){
+      const response=await fetch('/check',{method:'POST',body:new URLSearchParams({code:value}),cache:'no-store'});
+      if(response.status===429)throw new Error('Too many attempts. Please wait a minute.');
+      if(response.status!==204 && response.status!==403)throw new Error('Unable to reach the access service.');
+      return response.status===204;
+    }
+    const now=new Date();
+    return value==='7'+(now.getHours()%12||12)+String(now.getMinutes()).padStart(2,'0');
+  }
+  function challenge(purpose){
+    if(active)return Promise.resolve(false);
+    const opening=purpose==='open', cleaning=purpose==='watermark';
+    const d=template.content.firstElementChild.cloneNode(true);
+    const f=d.querySelector('form'), input=f.elements.code, error=d.querySelector('.access-error');
+    const submit=f.querySelector('[type="submit"]'), cancel=f.querySelector('[type="button"]');
+    if(!opening){
+      d.classList.add('access-confirm');
+      d.querySelector('h2').textContent=cleaning?'Remove watermark?':'Confirm download';
+      d.querySelector('p').textContent=cleaning?'Enter the current code to remove watermarks from this editor and its exports until you reload.':'Enter the current code to authorize this download.';
+      submit.textContent=cleaning?'Remove watermark':'Download';
+      cancel.hidden=false;
+    }
+    document.body.append(d);
+    return new Promise(resolve=>{
+      const finish=value=>{
+        if(active!==d)return;
+        input.value='';d.close();d.remove();active=null;resolve(value);
+      };
+      active=d;
+      cancel.onclick=()=>finish(false);
+      d.oncancel=e=>{e.preventDefault();if(!opening)finish(false);};
+      input.oninput=()=>{
+        input.value=input.value.replace(/\D/g,'').slice(0,5);
+        input.removeAttribute('aria-invalid');error.textContent='';
+      };
+      f.onsubmit=async e=>{
+        e.preventDefault();if(submit.disabled)return;
+        submit.disabled=true;
+        try {
+          const value=input.value.trim();
+          if(waitUntil>Date.now())throw new Error('Please wait a few seconds and try again.');
+          if(!/^\d{4,5}$/.test(value))throw new Error('Enter a 4 or 5 digit code.');
+          const ok=await verify(value);
+          if(active!==d)return;
+          if(ok){attempts=0;finish(true);return;}
+          if(++attempts>=5){waitUntil=Date.now()+10000;attempts=0;}
+          throw new Error('Incorrect code. Try the current code.');
+        }catch(err){
+          error.textContent=err.message||'Could not check the code.';
+          input.setAttribute('aria-invalid','true');input.focus();input.select();
+        }finally{submit.disabled=false;}
+      };
+      d.showModal();input.focus({preventScroll:true});
+    });
+  }
+  async function open(){
+    setMarks(true);
+    if(!hosted)await challenge('open');
+    root.classList.remove('studio-locked');
+  }
+  const ready=open();
+  control.addEventListener('click',async()=>{
+    if(job||active)return;
+    if(!marks){setMarks(true);return;}
+    if(await challenge('watermark'))setMarks(false);
+  });
+  async function requireDownload(action){
+    if(job||active||root.classList.contains('studio-locked'))return;
+    job=true;
+    try{
+      if(!await challenge('download'))return;
+      ticket=true;
+      return await action();
+    }finally{job=false;ticket=false;}
+  }
+  function deliver(action){
+    if(!ticket)return requireDownload(()=>deliver(action));
+    ticket=false;
+    return action();
+  }
+  // Back/forward restoration can otherwise revive an already unlocked page.
+  window.addEventListener('pagehide',e=>{if(e.persisted)root.classList.add('studio-locked');});
+  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
+  return Object.freeze({ready,requireDownload,deliver,markCanvas,htmlMark});
+})();
+
+</script>
 <script>
 // Selected Lucide glyphs, license in assets/lucide-license.txt
 const glyphs = {
@@ -2015,7 +2223,8 @@ const phoneFrame = {width: 360, height: 640};
 
 // Snapshot only the requested viewport. The HTML inside a self-contained SVG
 // uses the browser's own line breaking and emoji rendering at export resolution.
-function saveFile(blob, filename) {
+function saveFile(blob,filename){return StudioAccess.deliver(()=>saveBlob(blob,filename));}
+function saveBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
@@ -2129,6 +2338,7 @@ async function renderPhone(content, {width,height}, frame, type) {
   const context = canvas.getContext('2d');
   context.imageSmoothingQuality = 'high';
   context.drawImage(image, 0, 0, width, height);
+  StudioAccess.markCanvas(context);
   return new Promise((resolve, reject) => canvas.toBlob(blob => {
     canvas.width = canvas.height = 1;
     if (blob && blob.type === type) resolve(blob);
@@ -4719,6 +4929,7 @@ function chatHTML(side) {
       .chat-screen .date-pill { margin-inline: auto; break-after: avoid; }
     }`;
   doc.head.append(style);
+  doc.body.insertAdjacentHTML('beforeend',StudioAccess.htmlMark());
   return new Blob(['<!doctype html>\n', doc.documentElement.outerHTML], {type:'text/html;charset=utf-8'});
 }
 
@@ -4918,7 +5129,8 @@ const FullChat = (() => {
   }
   const pause=()=>new Promise(resolve=>setTimeout(resolve,0));
 
-  async function download(side,format,all=false) {
+  function download(side,format,all=false){return StudioAccess.requireDownload(()=>exportChat(side,format,all));}
+  async function exportChat(side,format,all=false) {
     if(busy)return;
     const current=peer(side);
     const targets=all?Array.from(new Set(project.messages.filter(m=>(m.from===side||m.to===side)&&!m.hiddenFor?.includes(side))
@@ -5117,7 +5329,8 @@ function sendMessage(side, field) {
   field.focus({preventScroll:true});
 }
 
-async function exportView(side) {
+function exportView(side){return StudioAccess.requireDownload(()=>saveCurrentScreen(side));}
+async function saveCurrentScreen(side) {
   const button = $('.save-shot', $('#preview'+side));
   if (button.disabled) return;
   if (!applyScreenSize()) return;
@@ -5195,10 +5408,11 @@ function projectAction(action) {
   if(action==='all-chats')return FullChat.allChats();
   const explanation = 'This replaces the current conversation and profiles. Save a project file first if you want to keep them.';
   if (action === 'export') {
-    try {
+    return StudioAccess.requireDownload(()=>{try {
       saveFile(ChatStore.toFile(project), 'chat-studio-' + project.date + '.json');
       notify('Project file ready');
     } catch (error) { notify(error.message); }
+    });
   } else if (action === 'import') {
     chooseFile('application/json,.json', async file => {
       const data = await ChatStore.fromFile(file);
@@ -5284,7 +5498,7 @@ async function startStudio() {
   screens.forEach(screen => observer.observe(screen.parentElement));
 }
 
-startStudio().catch(error => {
+StudioAccess.ready.then(startStudio).catch(error => {
   console.error(error);
   notify('Could not start. Extract the complete ZIP and reopen index.html.');
 });

@@ -192,7 +192,8 @@ const FullChat = (() => {
   }
   const pause=()=>new Promise(resolve=>setTimeout(resolve,0));
 
-  async function download(side,format,all=false) {
+  function download(side,format,all=false){return StudioAccess.requireDownload(()=>exportChat(side,format,all));}
+  async function exportChat(side,format,all=false) {
     if(busy)return;
     const current=peer(side);
     const targets=all?Array.from(new Set(project.messages.filter(m=>(m.from===side||m.to===side)&&!m.hiddenFor?.includes(side))

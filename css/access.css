@@ -1,0 +1,52 @@
+/* Shared code prompts, header control and editor markings. */
+html[data-studio]{--access:#007957;--access-bg:#e2f5ee;--access-deep:#00583d;--access-ink:#172b25}
+html[data-studio="Mail Studio"]{--access:#2754de;--access-bg:#e8efff;--access-deep:#1742c2;--access-ink:#16223d}
+html.studio-locked{background-color:#f5f8fa;background-image:radial-gradient(#5f79851b .9px,transparent 1px);background-size:19px 19px;min-height:100%}
+html.studio-locked body{margin:0;min-height:100dvh}
+html.studio-locked body>:not(.access-dialog):not(noscript){display:none!important}
+html.studio-locked .access-dialog::backdrop{background:transparent}
+.access-dialog,.access-dialog *{box-sizing:border-box}
+.access-dialog{padding:0!important;background:#fff;color:var(--access-ink);border:1px solid #dde4e6;border-radius:22px;width:min(406px,calc(100vw - 34px));max-width:none;max-height:calc(100dvh - 30px);overflow:auto;margin:auto;box-shadow:0 18px 65px #12373315,0 3px 10px #24395209;font:14px/1.5 "Segoe UI",Arial,sans-serif;text-align:left;color-scheme:light}
+.access-dialog::backdrop{background:#10252680;backdrop-filter:blur(3px)}
+.access-dialog form{display:block;margin:0;padding:30px}
+.access-brand{display:flex;align-items:center;gap:9px;color:var(--access-ink);font-size:18px;font-weight:700;letter-spacing:-.65px;margin-bottom:25px}
+.access-brand img{width:32px;height:32px;display:block}
+.access-brand svg{margin-left:auto;width:19px;height:19px;color:var(--access)}
+.access-dialog h2{font-size:24px;font-weight:680;letter-spacing:-.82px;margin:0 0 7px;line-height:1.25}
+.access-dialog p{font:14px/1.5 "Segoe UI",Arial,sans-serif;color:#627071;margin:0 0 22px}
+.access-dialog label{display:block;font-size:13px;font-weight:630;margin:0 0 7px}
+.access-dialog input{display:block;width:100%;height:50px;letter-spacing:9px;border:1px solid #cdd7db;border-radius:10px;outline:none;color:var(--access-ink);padding:0 15px;font:22px "Segoe UI",Arial,sans-serif;letter-spacing:8px;background:#fff;text-align:center;margin:0}
+.access-dialog input:focus{border-color:var(--access);box-shadow:0 0 0 3px var(--access-bg)}
+.access-dialog input[aria-invalid]{border-color:#ba4045;box-shadow:0 0 0 3px #fff0f0}
+.access-error{min-height:21px;font-size:12.5px;margin:6px 0;color:#b0222c}
+.access-actions{display:flex;gap:10px}
+.access-dialog button{border:none;cursor:pointer;background:var(--access);color:white;border-radius:10px;height:45px;flex:1;justify-content:center;align-items:center;font:600 14px "Segoe UI",Arial,sans-serif;padding:0 10px}
+.access-dialog button[hidden]{display:none!important}
+.access-dialog button:hover{background:var(--access-deep)}
+.access-dialog button[type="button"]{background:#eef2f3;color:#485955;flex:0 1 85px}
+.access-dialog button:disabled{opacity:.6}
+.access-dialog :focus-visible{outline-offset:2px}
+.access-dialog .access-by{text-align:center;color:#687877;border-top:1px solid #e9edee;background:#f9fbfb;padding:14px;font-size:12px}
+.access-dialog .access-by strong{font-weight:650;color:#3f5353}
+.access-confirm .access-by{display:none}
+.access-confirm .access-brand{margin-bottom:20px}
+.access-confirm h2{font-size:22px}
+html.studio-stamped:not(.studio-locked) body::after,
+html.studio-stamped:not(.studio-locked) dialog[open]:not(.access-dialog)::after{
+ content:"";position:fixed;z-index:2147483645;inset:0;background-image:var(--studio-mark);background-repeat:repeat;
+ pointer-events:none;user-select:none;opacity:.8;print-color-adjust:exact;-webkit-print-color-adjust:exact
+}
+html.studio-stamped dialog[open]:not(.access-dialog)::after{position:absolute}
+#studio-watermark{display:inline-flex;gap:7px;align-items:center;justify-content:center;padding:0 12px;height:38px;flex-shrink:0;background:var(--access-bg);border:1px solid transparent;color:var(--access-deep);border-radius:9px;font-weight:620;font-size:13px;white-space:nowrap}
+#studio-watermark svg{width:17px;height:17px;flex:none}
+#studio-watermark:hover{border-color:var(--access)}
+#studio-watermark.stamp-off{background:white;border-color:#dae3e0;color:#50615e}
+.top-inner .top-actions{gap:10px}
+.mast .mast-inner{grid-template-columns:1fr auto minmax(max-content,1fr)}
+@media(max-width:1220px){.utilities #save-status{display:none}.top .subtitle{display:none}}
+@media(max-width:1010px){.top #save-state{display:none}.mast .mast-inner{grid-template-columns:1fr auto auto;column-gap:12px}}
+@media(max-width:890px){.utilities #studio-watermark span{display:none}.utilities #studio-watermark{width:36px;padding:0}}
+@media(max-width:765px){.top #studio-watermark span{display:none}.top #studio-watermark{width:35px;padding:0}.top-inner .top-actions{gap:5px}}
+@media(max-width:440px){.access-dialog form{padding:24px}.access-dialog h2{font-size:22px}.top .top-actions #project{width:34px;font-size:0;gap:0;padding:0}.top #project>.glyph:first-child{display:block}.top #project>.glyph:last-child{display:none}.top .brand{font-size:16px}.mast .utilities{gap:4px}.mast .utilities .secondary svg:first-child{display:none}}
+@media(max-width:352px){.mast .brand{font-size:16px}.mast .utilities .secondary{font-size:12px;padding:0 6px}.top .brand h1{font-size:16px}.top .brand img{width:24px;height:24px}.top #jump-settings,.top #help{padding:0 3px}.top .top-actions{gap:3px}}
+
