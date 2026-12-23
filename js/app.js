@@ -3,8 +3,8 @@
 let toastTimer;
 let saveTicket = 0;
 let active = 0;
-const compact = matchMedia('(max-width: 980px)');
-const previousPosition = [{end:true}, {end:true}];
+const compact = matchMedia('(max-width: 1099px)');
+const previousPosition = [{end:true}, {end:true}, {end:true}];
 
 function notify(message, undo) {
   const toast = $('#toast');
@@ -69,21 +69,26 @@ function updateDraft(side) {
   $('.camera', screen).hidden = canSend;
   const clip = $('.clip', screen);
   clip.innerHTML = media ? icon('X', 20) : chatIcon('clip');
-  clip.title = media ? 'Remove photo' : 'Attach photo';
+  clip.title = media ? 'Remove photo' : 'Attachments';
   clip.setAttribute('aria-label', clip.title);
   const input = $('.inline-message', screen);
   input.placeholder = media ? 'Photo attached' : 'Message';
 }
 function clearDraft(side) {
+  replyTo[side] = null;
+  showReply(side);
   draftImages[side] = '';
   $('textarea', writers[side]).value = '';
   $('.inline-message', screens[side]).value = '';
   updateDraft(side);
 }
-function attachPhoto(side) {
+function attachPhoto(side,ctx=null) {
+  const pair = peer(side), context = project;
   chooseFile(imageTypes, async file => {
     const photo = await cropImage({file, aspect: 16/9, width: 1280, circle: false, title: 'Frame message photo'});
     if (photo) {
+      if (context !== project || pair !== peer(side)) return;
+      if(ctx)return insertDialog(side,ctx.anchor,ctx.offset,'text',{image:photo});
       draftImages[side] = photo;
       updateDraft(side);
     }
@@ -100,24 +105,8 @@ function sendMessage(side, field) {
     showDateAndTimes();
     return;
   }
-  const item = {id: uid(), date: date.value, time: clock.value, from: side, text, image, receipt: 'read'};
-  const previous = project.messages.at(-1);
-  project.messages.push(item);
-  views.forEach(i => {
-    const screen = screens[i];
-    const atEnd = screen.offsetWidth ? scrollState(i).end : previousPosition[i].end;
-    const list = $('.conversation', screen);
-    if (!previous) list.replaceChildren();
-    addMessage(list, i, item, previous);
-    if (atEnd || side === i) {
-      previousPosition[i] = {end:true};
-      scrollToEnd(i);
-    } else refreshJump(i);
-  });
-  $('#clear').disabled = false;
+  if (!sendRich(side, {text, image})) return;
   clearDraft(side);
-  if (compact.matches && active !== side) changePreview(side);
-  persist();
   field.focus({preventScroll:true});
 }
 
@@ -148,8 +137,8 @@ function bindSide(side) {
   const clock = $('input[type="time"]', editor);
   bindScrollbar(side);
   $('.person', editor).onclick = () => editProfile(side);
-  $('.contact', screen).onclick = () => editProfile(1-side);
-  $('.back', screen).onclick = () => body.focus();
+  $('.contact', screen).onclick = () => editProfile(peer(side));
+  bindThread(side);
   $('.more', screen).onclick = () => screenOptions(side);
   $('.background', section).onclick = () => backgroundEditor(side);
   $('.save-shot', section).onclick = () => exportView(side);
@@ -159,10 +148,6 @@ function bindSide(side) {
       previousPosition[side] = scrollState(side);
       refreshJump(side);
     }
-  };
-  $('.conversation', screen).onclick = event => {
-    const message = event.target.closest('.bubble');
-    if (message) editMessage(message.dataset.id);
   };
   clock.oninput = () => {
     if (!clock.validity.valid) return;
@@ -185,8 +170,9 @@ function bindSide(side) {
   $('.smile', screen).onclick = () => showEmoji(inline);
   const remove = () => { draftImages[side] = ''; updateDraft(side); };
   $('.draft-photo button', editor).onclick = remove;
-  $('.attach', editor).onclick = $('.camera', screen).onclick = () => attachPhoto(side);
-  $('.clip', screen).onclick = () => draftImages[side] ? remove() : attachPhoto(side);
+  $('.attach', editor).onclick = () => openAttachments(side);
+  $('.camera', screen).onclick = () => attachPhoto(side);
+  $('.clip', screen).onclick = () => draftImages[side] ? remove() : openAttachments(side);
   $('[data-switch="' + side + '"]').onclick = () => changePreview(side);
 }
 
@@ -219,23 +205,7 @@ function projectAction(action) {
 function bindControls() {
   bindScreenSettings();
   $('#help').onclick = showHelp;
-  $('#clear').onclick = () => {
-    confirmAction('Clear all messages?', 'Both screens will be cleared. Your profiles, backgrounds, date and times will stay the same.', 'Clear chat', () => {
-      const old = project.messages;
-      const current = project;
-      project.messages = [];
-      views.forEach(i => { renderHistory(i); previousPosition[i] = {end:true}; });
-      $('#clear').disabled = true;
-      persist();
-      notify('Chat cleared', () => {
-        if (project !== current) return;
-        project.messages = old.concat(project.messages);
-        views.forEach(i => renderHistory(i));
-        $('#clear').disabled = false;
-        persist();
-      });
-    }, true);
-  };
+  $('#clear').onclick = () => chooseClear();
   const date = $('#chat-date');
   date.oninput = () => {
     if (!date.validity.valid) return;
@@ -270,6 +240,11 @@ function bindControls() {
   document.addEventListener('focusin', e => { if (!e.target.closest('.project-control')) showMenu(false); });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !menu.hidden) { showMenu(false); toggle.focus(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !$('dialog[open]')) views.forEach(i => {
+      if (!inCall(i) && $('.phone-panel', screens[i])) closePanel(i);
+    });
   });
   compact.addEventListener('change', () => changePreview(active));
 }

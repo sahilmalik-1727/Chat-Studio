@@ -30,7 +30,7 @@ function snapshotDOM(screen) {
   const copy = screen.cloneNode(false);
   copy.style.cssText = 'width:100%;height:100%;margin:0;border-radius:0;';
   const style = document.createElement('style');
-  style.textContent = screenCSS();
+  style.textContent = window.offlineScreenCSS;
   copy.append(style, screen.querySelector('.status-bar').cloneNode(true),
     screen.querySelector('.contact-bar').cloneNode(true));
   const wall = screen.querySelector('.wall').cloneNode(false);
@@ -72,8 +72,23 @@ function snapshotDOM(screen) {
   line.style.cssText = 'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
   if (!input.value) line.style.color = 'var(--soft)';
   entry.querySelector('.inline-message').replaceWith(line);
-  wall.append(clip, entry);
+  wall.append(clip, screen.querySelector('.reply-draft').cloneNode(true), entry);
   copy.append(wall);
+  const panel=screen.querySelector('.phone-panel');
+  if(panel){
+    const cloned=panel.cloneNode(true);
+    const dest=[cloned,...cloned.querySelectorAll('*')];
+    [panel,...panel.querySelectorAll('*')].forEach((n,i)=>{
+      const c=dest[i];
+      if(n.tagName==='INPUT')c.setAttribute('value',n.value);
+      if(n.tagName==='TEXTAREA')c.textContent=n.value;
+      if(n.scrollTop||n.scrollLeft){
+        c.style.overflow='hidden';
+        for(const child of c.children) child.style.translate=(-n.scrollLeft)+'px '+(-n.scrollTop)+'px';
+      }
+    });
+    copy.append(cloned);
+  }
   return new XMLSerializer().serializeToString(copy);
 }
 

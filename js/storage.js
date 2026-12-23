@@ -104,7 +104,7 @@
   }
 
   function pair(values, read, field) {
-    check(Array.isArray(values) && values.length === 2, field);
+    check(Array.isArray(values) && [2,3].includes(values.length), field);
     return values.map(read);
   }
 
@@ -163,7 +163,9 @@
       device: readDevice(project.device),
       date: date(project.date),
       times: pair(project.times, time, 'times'),
-      profiles: pair(project.profiles, profile => {
+      home: project.home ? ChatHome.clean(project) : [{},{},{}],
+      peers: [0,1,2].map(i=>{const n=project.peers?.[i];return Number.isInteger(n)&&n>=0&&n<project.profiles.length&&n!==i?n:i===0?1:0;}),
+      profiles: project.profiles.map( profile => {
         const name = text(profile?.name, 48, 'name');
         check(name.trim(), 'name');
         return {
@@ -173,19 +175,32 @@
       }, 'profiles'),
       screens: pair(project.screens, screen => {
         check(['dark', 'light'].includes(screen?.theme), 'theme');
-        return { theme: screen.theme, wallpaper: image(screen.wallpaper, ['black', 'cream', 'plain']) };
+        return { business:screen.business===undefined?undefined:!!screen.business, theme: screen.theme, wallpaper: image(screen.wallpaper, ['black', 'cream', 'plain']) };
       }, 'screens'),
       messages: project.messages.map(message => {
         const id = message?.id;
         check(typeof id === 'string' && id.length && !ids.has(id), 'message ID');
         ids.add(id);
-        check([0, 1].includes(message.from), 'sender');
+        const to=message.to??1-message.from;
+        const valid=n=>Number.isInteger(n)&&n>=0&&n<project.profiles.length;
+        check(valid(to)&&valid(message.from)&&to!==message.from,'participants');
+        const extra={to,hiddenFor:[message.from,to].filter(n=>message.hiddenFor?.includes(n)),deleted:!!message.deleted,forwarded:!!message.forwarded,pinned:!!message.pinned,reactions:{}};
+        if(typeof message.quote==='string')extra.quote=message.quote;
+        for(const n of [message.from,to])if(message.reactions?.[n])extra.reactions[n]=text(message.reactions[n],32,'reaction');
+        if(message.kind==='call'){
+          const {seconds,answered,type}=message.call;
+          check(['voice','video'].includes(type)&&Number.isSafeInteger(seconds)&&seconds>=0,'call');
+          extra.kind='call';extra.call={seconds,answered:!!answered,type};
+        }else if(message.kind){
+          check(['poll','contact','location','document','event'].includes(message.kind),'attachment');
+          extra.kind=message.kind;extra.payload=Attachments.clean(message);
+        }
         check(['read', 'delivered', 'sent'].includes(message.receipt), 'receipt');
         const body = text(message.text, 16000, 'message text');
         const media = image(message.image, ['', 'coast']);
-        check(body.trim() || media, 'empty message');
+        check(body.trim() || media || extra.kind || extra.deleted, 'empty message');
         return {
-          id, from: message.from, date: date(message.date), time: time(message.time),
+          ...extra,id, from: message.from, date: date(message.date), time: time(message.time),
           text: body, image: media, receipt: message.receipt
         };
       })

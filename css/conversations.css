@@ -1,0 +1,75 @@
+/* Phone overlays and conversation actions */
+.chat-screen.dark{--out:#4b4b4b;--in:#232323;--stamp:#b2b2b2}
+.chat-screen.dark .mine .meta{color:#bbb}
+.chat-screen.business{--mic:#141414}
+.chat-screen.business.dark{--mic:#ccc}
+.chat-screen button.call-menu{width:14px;margin-left:-10px}
+.chat-screen .phone-panel{position:absolute;inset:31px 0 0;z-index:6;overflow:auto;background:var(--bar);scrollbar-width:none;overscroll-behavior:contain}
+.chat-screen .floating-panel{background:transparent;overflow:hidden}
+.chat-screen .bubble{cursor:pointer;outline-offset:2px;-webkit-touch-callout:none;user-select:none;max-width:91%;font-size:14.5px;line-height:17.5px;border-radius:0 16px 16px 16px;padding:8px 10px}
+.chat-screen .bubble.mine{border-radius:16px 0 16px 16px}
+.chat-screen .bubble:not(.tail){border-radius:16px}
+.chat-screen .meta-space{width:64px}
+.chat-screen .mine .meta-space{width:82px}
+.chat-screen .forwarded.mine .meta-space{width:162px}
+.chat-screen .forward-label,.chat-screen .forward-stamp{display:flex;align-items:center;gap:3px}
+.chat-screen .forward-label{color:var(--soft);font-style:italic;font-size:13px;margin-bottom:4px}
+.chat-screen .forward-stamp{font-size:11px}
+.chat-screen .pin-flag{float:left;margin:1px 5px 0 0;color:var(--stamp)}
+.chat-screen .tombstone{display:flex;align-items:center;color:var(--soft);gap:5px;font-size:14px}
+.chat-screen .tombstone .meta{position:static;margin-top:4px}
+.chat-screen .bubble.reacted{margin-bottom:33px;overflow:visible}
+.chat-screen .bubble .reaction-chip{position:absolute;bottom:-21px;left:7px;background:var(--field);box-shadow:0 1px 3px #0003;border:1px solid #9992;padding:2px 6px;border-radius:16px;font-size:14px;z-index:1}
+.chat-screen .mine .reaction-chip{left:auto;right:7px}
+.chat-screen .quoted-msg{border-left:4px solid #614ecb;background:#6661;border-radius:10px;margin:-4px -6px 8px;padding:6px 8px;font-size:12.5px;color:var(--soft);overflow:hidden;white-space:normal;cursor:pointer}
+.chat-screen .quoted-msg strong{display:block;color:#303261;margin-bottom:2px}
+.chat-screen .quoted-msg span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:15px}
+.chat-screen.dark .quoted-msg{border-color:#fff;background:#0002;color:#b9b9b9}
+.chat-screen.dark .quoted-msg strong{color:white}
+.chat-screen .quoted-msg img{width:46px;height:35px;object-fit:cover}
+.chat-screen .reply-draft{margin:0 58px 0 7px;padding:6px;display:flex;background:var(--field);border-radius:15px;gap:7px}
+.chat-screen .reply-draft .quoted-msg{margin:0;flex:1;overflow-wrap:anywhere}
+.chat-screen .call-card{padding:3px;max-width:96%;white-space:normal}
+.chat-screen .call-inner{background:#7771;display:flex;border-radius:14px;align-items:center;gap:8px;text-align:left;padding:7px 65px 7px 7px;font-size:12.5px;line-height:17px;position:relative}
+.chat-screen.dark .call-inner{background:#0002}
+.chat-screen .call-icon{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#fffa;color:#586067}
+.chat-screen .call-inner b{display:block;font-weight:650}
+.chat-screen .call-inner span span{color:var(--soft)}
+.chat-screen.dark .call-inner span span{color:#b5b5b5}
+.chat-screen.dark .call-icon{color:white;background:#0005}
+.chat-screen.dark .bubble:not(.mine) .call-inner{background:#ffffff20}
+.chat-screen.dark .bubble:not(.mine) .call-icon{background:#ffffff20}
+.chat-screen .missed .call-icon{color:#ee3157}
+.chat-screen .live-call{min-height:100%;display:flex;flex-direction:column;align-items:center;color:white;background:linear-gradient(158deg,#274d45,#122826 76%);text-align:center;padding:22px 12px 28px;gap:8px}
+.chat-screen .call-heading{display:flex;gap:8px;align-items:center;font-size:13px;color:#d8ece5;margin-bottom:7%}
+.chat-screen .live-call strong{font-size:26px;line-height:1.2;font-weight:500;overflow-wrap:anywhere}
+.chat-screen .elapsed{color:#d1e2de;letter-spacing:.2px;font-variant-numeric:tabular-nums}
+.chat-screen .caller-face{display:grid;place-items:center;width:138px;height:138px;border-radius:50%;background:#477868;font-size:48px;overflow:hidden;margin:auto;box-shadow:0 0 0 12px #fff1,0 0 0 25px #ffffff08}
+.chat-screen .caller-face img{width:100%;height:100%;object-fit:cover}
+.chat-screen .call-buttons{display:flex;width:100%;justify-content:space-evenly;margin-top:32px}
+.chat-screen .call-buttons button{display:grid;justify-items:center;font-size:12px;gap:8px}
+.chat-screen .call-buttons span{border-radius:50%;display:grid;place-items:center;background:#ffffff30;width:56px;height:56px}
+.chat-screen .hang-up span{background:#e64054;transform:rotate(135deg)}
+.chat-screen .answer span{background:#19b763}
+.chat-screen .call-switch.on span{background:#fff;color:#142922}
+.chat-screen .selection-head,.chat-screen .emoji-strip,.chat-screen .msg-options{background:var(--field);display:flex;align-items:center;position:absolute;z-index:2;box-shadow:0 3px 12px #0002}
+.chat-screen .selection-head{top:0;left:0;right:0;height:48px;background:var(--bar);gap:8px;padding:0 8px}
+.chat-screen .selection-head span{flex:1;font-size:19px}
+.chat-screen .selection-head button{padding:8px}
+.chat-screen .selection-row{position:absolute;background:#65968844;width:100%}
+.chat-screen .emoji-strip{left:3%;width:94%;height:51px;justify-content:space-evenly;border-radius:28px;padding:4px}
+.chat-screen .emoji-strip button{font-size:24px;border-radius:50%;height:36px;width:36px;display:grid;place-items:center}
+.chat-screen .emoji-strip button:last-child,.chat-screen .emoji-strip button:hover,.chat-screen .picked{background:#9995}
+.chat-screen .msg-options{top:49px;right:6px;max-height:calc(100% - 110px);overflow:auto;display:block;padding:6px;border-radius:14px;width:197px;scrollbar-width:thin}
+.chat-screen .msg-options button{display:flex;gap:10px;align-items:center;font-size:13.4px;padding:9px;width:100%;border-radius:8px}
+.chat-screen .msg-options button:hover{background:#9992}
+.chat-screen .msg-options button:last-child{color:#ec455d}
+.chat-screen .phone-panel :is(input,textarea,select){font:inherit;color:inherit}
+.chat-screen .phone-panel :is(h1,h2,h3,p){margin:0}
+
+.chat-screen .emoji-strip:not([hidden]) + .msg-options{top:106px;max-height:calc(100% - 112px)}
+.chat-screen.dark .contact-bar{color:#f5f6f8}
+.chat-screen .bubble .quoted-msg{min-width:100px}
+.chat-screen .bubble.mine.forwarded:not(.ra-rich){min-width:196px}
+.chat-screen .bubble .forward-stamp{letter-spacing:-.2px}
+.chat-screen .phone-panel button:focus-visible{outline-offset:-2px}

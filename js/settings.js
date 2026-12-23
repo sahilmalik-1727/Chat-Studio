@@ -118,7 +118,7 @@ function bindScreenSettings() {
   $('#jump-settings').onclick = focusSize;
   $('#size-form').onsubmit = event => {
     event.preventDefault();
-    if (applyScreenSize()) notify('Both screens set to ' + w.value + ' × ' + h.value + ' px');
+    if (applyScreenSize()) notify('All screens set to ' + w.value + ' × ' + h.value + ' px');
   };
   w.oninput = h.oninput = () => { w.setCustomValidity(''); syncPreset(); };
   $('#swap-size').onclick = () => {

@@ -2,11 +2,11 @@
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
-const roles = ['Sender', 'Receiver'];
-const views = [0, 1];
+const roles = ['Sender', 'Receiver', 'Third chat'];
+const views = [0, 1, 2];
 let project;
 const writers = [], screens = [];
-const draftImages = ['', ''];
+const draftImages = ['', '', ''];
 const dateFormatter = new Intl.DateTimeFormat('en-US', {year:'numeric', month:'long', day:'numeric', timeZone:'UTC'});
 const displayDate = value => dateFormatter.format(new Date(value + 'T12:00:00Z'));
 const displayTime = value => {
@@ -33,7 +33,7 @@ function example(blank = false) {
     [0, '12:40', 'Deal ☕']
   ];
   return {
-    version: 1, date,
+    version: 1, date, home: blank ? [{},{},{}] : undefined,
     times: blank ? [currentTime(), currentTime()] : ['12:41', '12:42'],
     profiles: [
       {name: 'Alex Morgan', status: blank ? 'online' : 'Business Account', photo: 'avatar0'},
@@ -73,6 +73,7 @@ function makeWriter(side) {
         <input aria-label="${name} time" type="time" required>
       </label>
     </div>
+    <label class="recipient">To<select aria-label="${name} recipient"></select></label>
     <div class="compose-area">
       <div class="draft">
         <div class="draft-photo" hidden><img alt="Attached photo"><button type="button" aria-label="Remove attachment">${icon('X',12)}</button></div>
@@ -80,8 +81,9 @@ function makeWriter(side) {
       </div>
       <div class="compose-tools">
         <button type="button" class="icon-btn smile" title="Add emoji" aria-label="Add emoji to ${name.toLowerCase()} message">${chatIcon('sticker',23)}</button>
-        <button type="button" class="icon-btn attach" title="Attach photo" aria-label="Attach photo to ${name.toLowerCase()} message">${chatIcon('clip',23)}</button>
-        <button type="submit" class="btn primary send" aria-label="Send as ${name.toLowerCase()}">Send ${icon('Send',16)}</button>
+        <button type="button" class="icon-btn attach" title="Attachments" aria-label="Attach to ${name.toLowerCase()} message">${chatIcon('clip',23)}</button>
+        <button type="button" class="icon-btn call-record" title="Add a call record" aria-label="Add ${name} call record">${icon('PhoneCall',18)}</button>
+        <button type="button" class="btn primary send" aria-label="Send as ${name.toLowerCase()}">Send ${icon('Send',16)}</button>
       </div>
     </div>`;
   $('#writers').append(form);
@@ -94,16 +96,20 @@ function makeScreen(side) {
   section.innerHTML = `
     <div class="section-head">
       <h2>${who} view</h2>
+      <button class="btn outline see-home" title="Open chat list" aria-label="Open ${name} chat list">${icon('House',16)}<span>Chats</span></button>
       <button class="btn outline background" title="Change ${name} background" aria-label="Change ${name} background">
-        ${icon('Image',16)}<span class="bg-text">Background</span>
+        ${icon('Image',16)}
       </button>
+    </div>
+    <div class="edition" aria-label="${who} app style">
+      <button data-edition="regular">WhatsApp</button><button data-edition="business">${icon('Store',14)} Business</button>
     </div>
     <div class="phone-shell">
       <div class="chat-screen">
         ${statusBarMarkup()}
         <div class="contact-bar">
-          <button class="back" title="Go to ${name} editor" aria-label="Go to ${name} editor">${chatIcon('back')}</button>
-          <button class="contact" title="Edit contact" aria-label="Edit ${roles[1-side].toLowerCase()} profile in chat">
+          <button class="back" title="Open ${name} chats" aria-label="Open ${name} chats">${chatIcon('back')}</button>
+          <button class="contact" title="Edit contact" aria-label="Edit contact on ${name} screen">
             <span class="portrait"></span>
             <span class="contact-text">
               <span class="contact-name" dir="auto"></span>
@@ -111,7 +117,9 @@ function makeScreen(side) {
             </span>
           </button>
           <div class="phone-actions">
-            ${side === 0 ? chatIcon('video') + chatIcon('call') : chatIcon('call') + chatIcon('caret')}
+            <button class="call-video" aria-label="Video call" title="Video call">${chatIcon('video')}</button>
+            <button class="call-voice" aria-label="Voice call" title="Voice call">${chatIcon('call')}</button>
+            <button class="call-menu" aria-label="Call options" title="Call options">${chatIcon('caret')}</button>
             <button class="more" aria-label="${who} screen options" title="Screen options">${chatIcon('menu')}</button>
           </div>
         </div>
@@ -124,6 +132,7 @@ function makeScreen(side) {
             <span></span>
           </div>
           <button class="jump" aria-label="Jump to latest message" hidden>${chatIcon('latest',18)}</button>
+          <div class="reply-draft" hidden></div>
           <form class="phone-compose" aria-label="Type in ${name} screen">
             <div class="entry">
               <button type="button" class="smile" title="Add emoji" aria-label="Add emoji">${chatIcon('sticker')}</button>
@@ -144,18 +153,31 @@ function makeScreen(side) {
 }
 
 function updateProfile(side) {
-  const profile = project.profiles[side];
-  const form = writers[side], other = screens[1-side];
-  $('.person-name span', form).textContent = profile.name;
-  $('.contact-name', other).textContent = profile.name;
-  $('.contact-status', other).textContent = profile.status;
-  avatar($('.avatar', form), profile);
-  avatar($('.portrait', other), profile);
+  const screen = screens[side], profile = project.profiles[peer(side)], writer = writers[side];
+  $('.person-name span', writer).textContent = project.profiles[side].name;
+  avatar($('.avatar', writer), project.profiles[side]);
+  $('.contact-name', screen).textContent = profile.name;
+  $('.contact-status', screen).textContent = profile.status;
+  avatar($('.portrait', screen), profile);
+  const menu = $('select',writer);
+  menu.replaceChildren();
+  // Keep the two other phones first and separate them from address book contacts.
+  project.profiles.forEach((p, i) => {
+    if (i === side || (i >= views.length && i !== peer(side))) return;
+    menu.add(new Option(p.name, i));
+  });
+  menu.add(new Option('More chats…','home'));
+  menu.value = peer(side);
 }
 
 function applyScreen(side) {
   const screen = screens[side], {theme, wallpaper} = project.screens[side];
   screen.classList.toggle('dark', theme === 'dark');
+  const business = project.screens[side].business;
+  screen.classList.toggle('business', business);
+  $('.call-video', screen).hidden = !business;
+  $('.call-menu', screen).hidden = business;
+  $$('[data-edition]', $('#preview'+side)).forEach(b => b.setAttribute('aria-pressed', String(business === (b.dataset.edition === 'business'))));
   $('.wall', screen).style.backgroundImage = wallpaper === 'plain' ? 'none' : `url("${picture(wallpaper)}")`;
 }
 
@@ -171,45 +193,6 @@ function bodyText(text) {
     } else fragment.append(part);
   }
   return fragment;
-}
-
-function bubbleNode(side, item, previous) {
-  const mine = item.from === side;
-  const tail = !previous || previous.from !== item.from || previous.date !== item.date;
-  const bubble = document.createElement('button');
-  bubble.type = 'button';
-  bubble.className = 'bubble' + (mine ? ' mine' : '') + (tail ? ' tail' : '');
-  bubble.dataset.id = item.id;
-  bubble.title = 'Edit message';
-  const time = displayTime(item.time);
-  if (item.image) {
-    bubble.classList.add('with-photo');
-    if (!item.text) bubble.classList.add('image-only');
-    const img = new Image();
-    img.className = 'photo-message';
-    img.alt = 'Photo';
-    img.src = picture(item.image);
-    bubble.append(img);
-  }
-  if (item.text) {
-    const body = document.createElement('span');
-    body.className = item.image ? 'caption' : 'message-text';
-    const words = document.createElement('bdi');
-    words.append(bodyText(item.text));
-    const spacer = document.createElement('span');
-    spacer.className = 'meta-space';
-    body.append(words, spacer);
-    bubble.append(body);
-  }
-  const meta = document.createElement('span');
-  meta.className = 'meta ' + item.receipt;
-  meta.textContent = time;
-  if (mine) {
-    meta.setAttribute('aria-label', time + ', ' + item.receipt);
-    meta.insertAdjacentHTML('beforeend', chatIcon(item.receipt === 'sent' ? 'single' : 'double', 16));
-  }
-  bubble.append(meta);
-  return bubble;
 }
 
 function addMessage(parent, side, item, previous) {
@@ -279,8 +262,9 @@ function renderHistory(side, keepPosition = false) {
   const list = $('.conversation', screens[side]);
   const pos = scrollState(side);
   const fragment = document.createDocumentFragment();
-  project.messages.forEach((item, index, all) => addMessage(fragment, side, item, all[index - 1]));
-  if (!project.messages.length) {
+  const messages = visibleMessages(side,peer(side));
+  messages.forEach((item, index, all) => addMessage(fragment, side, item, all[index - 1]));
+  if (!messages.length) {
     const hint = document.createElement('div');
     hint.className = 'empty';
     hint.textContent = 'Send a message to start the chat';
@@ -302,7 +286,9 @@ function showDateAndTimes() {
   });
 }
 function loadProject(data) {
-  project = data;
+  endSimulation();
+  resetThreads();
+  project = upgradeProject(data);
   loadScreenSettings();
   showDateAndTimes();
   views.forEach(side => {
@@ -311,5 +297,7 @@ function loadProject(data) {
     clearDraft(side);
     renderHistory(side);
   });
-  $('#clear').disabled = !project.messages.length;
+  syncClear();
+  updatePhoneStatus();
 }
+

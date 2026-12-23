@@ -9,7 +9,7 @@ for (const name of ['black', 'cream', 'coast', 'avatar0', 'avatar1']) {
   const bytes = read('assets/' + name + (png ? '.png' : '.jpg'));
   assets[name] = 'data:image/' + (png ? 'png' : 'jpeg') + ';base64,' + bytes.toString('base64');
 }
-const css = read('css/screen.css').toString('utf8');
+const css = ['screen','conversations','attachments','home'].map(name => read('css/'+name+'.css').toString('utf8')).join('\n');
 fs.writeFileSync(path.join(root, 'assets', 'embedded.js'),
   '// Local raster assets and CSS for offline PNG export.\n' +
   'window.offlineScreenCSS = ' + JSON.stringify(css) + ';\n' +

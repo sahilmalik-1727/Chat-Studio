@@ -7,22 +7,31 @@
   <meta name="description" content="Create and save two sides of a simulated WhatsApp conversation, offline.">
   <title>Chat Studio • WhatsApp simulator</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/studio.css?v=3">
-  <link rel="stylesheet" href="css/settings.css?v=3">
-  <link rel="stylesheet" href="css/screen.css?v=3" id="screen-styles">
-  <link rel="stylesheet" href="css/dialogs.css?v=3">
-  <link rel="stylesheet" href="css/crop.css?v=3">
-  <script defer src="js/icons.js?v=3"></script>
-  <script defer src="js/battery.js?v=3"></script>
-  <script defer src="assets/embedded.js?v=3"></script>
-  <script defer src="js/storage.js?v=3"></script>
-  <script defer src="js/crop.js?v=3"></script>
-  <script defer src="js/capture.js?v=3"></script>
-  <script defer src="js/chat.js?v=3"></script>
-  <script defer src="js/settings.js?v=3"></script>
-  <script defer src="js/dialogs.js?v=3"></script>
-  <script defer src="js/app.js?v=3"></script>
-  <link rel="stylesheet" href="css/battery.css?v=3">
+  <link rel="stylesheet" href="css/studio.css?v=4">
+  <link rel="stylesheet" href="css/settings.css?v=4">
+  <link rel="stylesheet" href="css/screen.css?v=4" id="screen-styles">
+  <link rel="stylesheet" href="css/dialogs.css?v=4">
+  <link rel="stylesheet" href="css/crop.css?v=4">
+  <script defer src="js/icons.js?v=4"></script>
+  <script defer src="js/battery.js?v=4"></script>
+  <script defer src="assets/embedded.js?v=4"></script>
+  <script defer src="js/storage.js?v=4"></script>
+  <script defer src="js/crop.js?v=4"></script>
+  <script defer src="js/capture.js?v=4"></script>
+  <script defer src="js/chat.js?v=4"></script>
+  <script defer src="js/settings.js?v=4"></script>
+  <script defer src="js/dialogs.js?v=4"></script>
+  <script defer src="js/threads.js?v=4"></script>
+  <script defer src="js/calls.js?v=4"></script>
+  <script defer src="js/actions.js?v=4"></script>
+  <script defer src="js/attachments.js?v=4"></script>
+  <script defer src="js/home.js?v=4"></script>
+  <script defer src="js/app.js?v=4"></script>
+  <link rel="stylesheet" href="css/battery.css?v=4">
+  <link rel="stylesheet" href="css/conversations.css?v=4">
+  <link rel="stylesheet" href="css/attachments.css?v=4">
+  <link rel="stylesheet" href="css/home.css?v=4">
+  <link rel="stylesheet" href="css/workbench.css?v=4">
 </head>
 <body>
   <header class="top">
@@ -79,15 +88,17 @@
       </div>
       <div class="editor-tip">
         <span data-icon="MousePointerClick" data-size="17"></span>
-        <span>Click a message to edit or delete it.</span>
+        <span>Right-click or hold a message for reactions, replies and inserts.</span>
       </div>
     </section>
     <nav class="view-switch" aria-label="Choose chat preview">
-      <button aria-pressed="true" data-switch="0">Sender view</button>
-      <button aria-pressed="false" data-switch="1">Receiver view</button>
+      <button aria-pressed="true" data-switch="0">Sender</button>
+      <button aria-pressed="false" data-switch="1">Receiver</button>
+      <button aria-pressed="false" data-switch="2">Third chat</button>
     </nav>
     <section class="preview" id="preview0" aria-label="Sender view"></section>
     <section class="preview" id="preview1" aria-label="Receiver view"></section>
+    <section class="preview" id="preview2" aria-label="Third chat view"></section>
     <section id="screen-settings" aria-label="Screen settings">
       <form class="size-settings" id="size-form">
         <div class="setting-head">
@@ -95,6 +106,7 @@
           <select id="size-preset" aria-label="Screen size preset">
             <option value="custom">Custom size</option>
             <option value="1080x1920" selected>1080 × 1920</option>
+            <option value="1080x2204">1080 × 2204</option>
             <option value="1080x2340">1080 × 2340</option>
             <option value="1080x2400">1080 × 2400</option>
             <option value="1440x3200">1440 × 3200</option>
