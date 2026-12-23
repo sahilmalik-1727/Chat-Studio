@@ -705,6 +705,9 @@ dialog.photo-crop, .photo-crop * { box-sizing: border-box; }
   
   
   
+  
+  
+  
   <style>
 /* Workspace controls only. The saved PNG uses the phone's own status bar. */
 .power-panel,.studio-credit {
@@ -1139,6 +1142,31 @@ dialog.photo-crop, .photo-crop * { box-sizing: border-box; }
 @media(max-width:980px){.preview .section-head{position:static;width:100%;height:34px;margin-bottom:7px}.preview .section-head h2{display:block}.preview .save-shot{width:100%}.view-switch button{font-size:12px}.container{width:94%}}
 @media(max-width:680px){.container{max-width:460px}.workspace{gap:9px}.editor{order:3}.view-switch{order:1}.preview{order:2}#screen-settings{order:4}.preview .section-head h2{font-size:16px}.edition{margin-bottom:8px}.draft textarea{font-size:16px}}
 
+/* Whole-conversation downloads live outside the phone image. */
+.full-save{margin:13px 0 0}
+.full-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 1px 7px}
+.full-label strong{font-size:13px;font-weight:640;white-space:nowrap}
+.export-contact{min-width:0;color:#586963;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.full-formats{display:grid;grid-template-columns:.89fr 1.22fr 1fr;border-radius:10px;box-shadow:0 1px 2px #102b2406;background:white;border:1px solid var(--stroke)}
+.full-formats button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;white-space:nowrap;color:#284139;font-weight:620;font-size:12.5px;height:39px}
+.full-formats button:first-child{border-radius:9px 0 0 9px}
+.full-formats button:last-child{border-radius:0 9px 9px 0}
+.full-formats button+button{border-left:1px solid var(--line)}
+.full-formats button:enabled:hover{background:var(--wash);color:var(--deep)}
+.full-formats button .glyph{color:var(--green)}
+.full-formats button:first-child .glyph{color:#b34840}
+.full-formats button:last-child .glyph{color:#4466a0}
+.export-progress{width:min(388px,calc(100vw - 24px))}
+.export-symbol{display:grid;place-items:center;background:var(--wash);color:var(--deep);width:40px;height:40px;border-radius:11px;margin-bottom:15px}
+.export-progress .export-subject{margin-top:5px;color:var(--muted);overflow-wrap:anywhere}
+.export-progress progress{display:block;width:100%;height:7px;accent-color:var(--green);appearance:none;margin:20px 0 14px}
+.export-progress progress::-webkit-progress-bar{border-radius:6px;background:#e1ece7}
+.export-progress progress::-webkit-progress-value{border-radius:6px;background:var(--green)}
+.export-status{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:#52625b;font-variant-numeric:tabular-nums}
+.export-status .btn{height:34px;padding:0 10px}
+@media(min-width:1100px) and (max-width:1210px){.full-formats button{gap:4px;font-size:12px}}
+@media(max-width:680px){.full-formats button{height:44px}.full-save{margin-bottom:12px}}
+
 </style>
 </head>
 <body>
@@ -1162,6 +1190,8 @@ dialog.photo-crop, .photo-crop * { box-sizing: border-box; }
             <span data-icon="FolderOpen"></span>Project<span data-icon="ChevronDown" data-size="15"></span>
           </button>
           <div class="popover" id="project-menu" hidden>
+            <button data-project="all-chats"><span data-icon="FolderArchive"></span>Save all chats as PNGs</button>
+            <hr>
             <button data-project="export"><span data-icon="FileDown"></span>Save project file</button>
             <button data-project="import"><span data-icon="FileUp"></span>Open project file</button>
             <hr>
@@ -1370,6 +1400,13 @@ Object.assign(glyphs, {
   "X": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>",
   "CircleSlash": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"9\" x2=\"15\" y1=\"15\" y2=\"9\"/>",
   "ArrowDownLeft": "<path d=\"M17 7 7 17\"/><path d=\"M17 17H7V7\"/>"
+});
+
+Object.assign(glyphs, {
+  "Images": "<path d=\"m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16\"/><path d=\"M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2\"/><circle cx=\"13\" cy=\"7\" r=\"1\" fill=\"currentColor\"/><rect x=\"8\" y=\"2\" width=\"14\" height=\"14\" rx=\"2\"/>",
+  "FileCode2": "<path d=\"M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"m5 16-3 3 3 3\"/><path d=\"m9 22 3-3-3-3\"/>",
+  "FileText": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>",
+  "FolderArchive": "<circle cx=\"15\" cy=\"19\" r=\"2\"/><path d=\"M20.9 19.8A2 2 0 0 0 22 18V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h5.1\"/><path d=\"M15 11v-1\"/><path d=\"M15 17v-2\"/>"
 });
 
 </script>
@@ -1999,7 +2036,7 @@ function screenCSS() {
   }
 }
 
-function snapshotDOM(screen) {
+function snapshotDOM(screen, page = null) {
   const copy = screen.cloneNode(false);
   copy.style.cssText = 'width:100%;height:100%;margin:0;border-radius:0;';
   const style = document.createElement('style');
@@ -2013,12 +2050,19 @@ function snapshotDOM(screen) {
   const frame = log.getBoundingClientRect();
   // DOM rectangles include the preview transform. Convert back to the same
   // 1/64 CSS-pixel layout grid before placing bubbles in the exported view.
-  const scale = screen.getBoundingClientRect().width / phoneFrame.width;
+  const scale = page ? 1 : screen.getBoundingClientRect().width / phoneFrame.width;
   const layout = n => Math.round(n / scale * 64) / 64 + 'px';
-  const nodes = log.querySelector('.conversation').children;
+  const nodes = page ? page.nodes : log.querySelector('.conversation').children;
+  const shift = page ? page.pad - page.start : 0;
+  if (page) {
+    // Clip only where a single extra-long message continues on another page.
+    const top = page.continued ? page.pad : 0;
+    const bottom = page.more ? Math.max(0, frame.height - page.end - shift) : 0;
+    clip.style.clipPath = 'inset(' + top + 'px 0 ' + bottom + 'px 0)';
+  }
   // Skip all off-screen items, even on a conversation containing thousands of messages.
   let low = 0, high = nodes.length;
-  while (low < high) {
+  while (!page && low < high) {
     const mid = Math.floor((low + high) / 2);
     if (nodes[mid].getBoundingClientRect().bottom < frame.top - 2) low = mid + 1;
     else high = mid;
@@ -2026,13 +2070,13 @@ function snapshotDOM(screen) {
   for (let i = low; i < nodes.length; i++) {
     const node = nodes[i];
     const box = node.getBoundingClientRect();
-    if (box.top > frame.bottom + 2) break;
+    if (!page && box.top > frame.bottom + 2) break;
     if (node.classList.contains('empty')) continue;
     const element = node.cloneNode(true);
     element.removeAttribute('data-id');
     Object.assign(element.style, {
       position: 'absolute', margin: '0', maxWidth: 'none', left: layout(box.left - frame.left),
-      top: layout(box.top - frame.top), width: layout(box.width), height: layout(box.height)
+      top: layout(box.top - frame.top + shift), width: layout(box.width), height: layout(box.height)
     });
     clip.append(element);
   }
@@ -2047,7 +2091,7 @@ function snapshotDOM(screen) {
   entry.querySelector('.inline-message').replaceWith(line);
   wall.append(clip, screen.querySelector('.reply-draft').cloneNode(true), entry);
   copy.append(wall);
-  const panel=screen.querySelector('.phone-panel');
+  const panel=!page && screen.querySelector('.phone-panel');
   if(panel){
     const cloned=panel.cloneNode(true);
     const dest=[cloned,...cloned.querySelectorAll('*')];
@@ -2068,9 +2112,11 @@ function snapshotDOM(screen) {
 async function capturePNG(screen) {
   const rect = screen.getBoundingClientRect();
   if (!rect.width || !rect.height) throw new Error('Open the preview before saving it.');
-  const {width, height} = project.device;
-  const content = snapshotDOM(screen);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${phoneFrame.width} ${phoneFrame.height}"><foreignObject width="100%" height="100%">${content}</foreignObject></svg>`;
+  return renderPhone(snapshotDOM(screen), project.device, phoneFrame, 'image/png');
+}
+
+async function renderPhone(content, {width,height}, frame, type) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${frame.width} ${frame.height}"><foreignObject width="${frame.width}" height="${frame.height}">${content}</foreignObject></svg>`;
   const image = new Image();
   await new Promise((resolve, reject) => {
     image.onload = resolve;
@@ -2083,8 +2129,11 @@ async function capturePNG(screen) {
   const context = canvas.getContext('2d');
   context.imageSmoothingQuality = 'high';
   context.drawImage(image, 0, 0, width, height);
-  return new Promise((resolve, reject) => canvas.toBlob(blob =>
-    blob ? resolve(blob) : reject(new Error('Could not make a PNG.')), 'image/png'));
+  return new Promise((resolve, reject) => canvas.toBlob(blob => {
+    canvas.width = canvas.height = 1;
+    if (blob && blob.type === type) resolve(blob);
+    else reject(new Error('Could not render at this size. Try a smaller resolution.'));
+  }, type, .96));
 }
 
 </script>
@@ -2174,7 +2223,7 @@ function makeWriter(side) {
         <button type="button" class="icon-btn smile" title="Add emoji" aria-label="Add emoji to ${name.toLowerCase()} message">${chatIcon('sticker',23)}</button>
         <button type="button" class="icon-btn attach" title="Attachments" aria-label="Attach to ${name.toLowerCase()} message">${chatIcon('clip',23)}</button>
         <button type="button" class="icon-btn call-record" title="Add a call record" aria-label="Add ${name} call record">${icon('PhoneCall',18)}</button>
-        <button type="button" class="btn primary send" aria-label="Send as ${name.toLowerCase()}">Send ${icon('Send',16)}</button>
+        <button type="submit" class="btn primary send" aria-label="Send as ${name.toLowerCase()}">Send ${icon('Send',16)}</button>
       </div>
     </div>`;
   $('#writers').append(form);
@@ -2239,7 +2288,8 @@ function makeScreen(side) {
     </div>
     <button class="btn save-shot" aria-label="Save ${name} screenshot" title="Save a 1080 × 1920 PNG">
       ${icon('Download',18)}Save screenshot<span class="output-size">1080 × 1920</span>
-    </button>`;
+    </button>
+    ${FullChat.controls(side)}`;
   screens.push($('.chat-screen', section));
 }
 
@@ -2362,6 +2412,7 @@ function renderHistory(side, keepPosition = false) {
     fragment.append(hint);
   }
   list.replaceChildren(fragment);
+  FullChat.update(side);
   if (keepPosition && !pos.end) {
     $('.history', screens[side]).scrollTop = pos.top;
     refreshJump(side);
@@ -2775,6 +2826,8 @@ function showHelp() {
     <p>Use the three dots for more actions. Each phone has its own WhatsApp or Business layout. You can switch the light or dark theme separately with the background button.</p>
     <h3>Save your work</h3>
     <p>Under Screen settings, enter the width and height in pixels and click Apply size. Scroll each chat separately. Save screenshot downloads one view at that size, including its status bar.</p>
+    <p>Use Full chat below a phone for a searchable PDF, numbered PNG screenshots in one ZIP or a standalone HTML conversation. These include the complete conversation for the named contact, even when you have scrolled to the middle.</p>
+    <p>Project → Save all chats as PNGs makes a folder for each conversation on a chosen phone, including archived chats. Your drafts stay in the editor.</p>
     <p>Enter a phone time to freeze the clock, or switch on Live time. Click the battery on either phone to edit it. Type a number from 0 to 100, use the slider or press − and +. The level stays fixed on both phones. Auto drain starts at 67% and drops one point every five minutes until 54%.</p>
     <p>Use Project → Save project file to keep a backup with all profiles, images, screen settings and the entire conversation.</p>
     <button class="btn primary" type="button" data-close>Got it</button>
@@ -4405,6 +4458,555 @@ function insertDialog(side,anchor,offset,type,content={}){
 <script>
 'use strict';
 
+// Local file writers. Each finished image is retained as a compressed Blob,
+// so generating a long conversation only needs one full-resolution canvas.
+const ChatFiles = (() => {
+  const ascii = new TextEncoder();
+  const hex = (n, size=2) => n.toString(16).padStart(size,'0');
+  const crcTable = Uint32Array.from({length:256}, (_,value) => {
+    for (let i=0; i<8; i++) value = value & 1 ? (value >>> 1) ^ 0xedb88320 : value >>> 1;
+    return value;
+  });
+
+  function zip() {
+    // ZIP STORE keeps PNG files intact without re-compressing them.
+    const data=[], directory=[];
+    let offset=0, directorySize=0;
+    const now=new Date();
+    const date=((now.getFullYear()-1980)<<9) | ((now.getMonth()+1)<<5) | now.getDate();
+    const time=(now.getHours()<<11) | (now.getMinutes()<<5) | (now.getSeconds()>>1);
+    async function add(path,blob) {
+      const name=ascii.encode(path);
+      const next=offset+30+name.length+blob.size;
+      if (next+directorySize+46+name.length+22>=0xffffffff || directory.length>=65534)
+        throw new Error('This ZIP is too large. Choose a smaller screenshot size or save one conversation at a time.');
+      const bytes=new Uint8Array(await blob.arrayBuffer());
+      let crc=0xffffffff;
+      for(let i=0;i<bytes.length;i++) crc=crcTable[(crc^bytes[i])&255]^(crc>>>8);
+      crc=(crc^0xffffffff)>>>0;
+      const local=new Uint8Array(30+name.length), header=new DataView(local.buffer);
+      header.setUint32(0,0x04034b50,true);
+      header.setUint16(4,20,true);
+      header.setUint16(6,0x0800,true);
+      header.setUint16(10,time,true);
+      header.setUint16(12,date,true);
+      header.setUint32(14,crc,true);
+      header.setUint32(18,blob.size,true);
+      header.setUint32(22,blob.size,true);
+      header.setUint16(26,name.length,true);
+      local.set(name,30);
+      const central=new Uint8Array(46+name.length), entry=new DataView(central.buffer);
+      entry.setUint32(0,0x02014b50,true);
+      entry.setUint16(4,20,true);
+      central.set(local.subarray(4,30),6);
+      entry.setUint32(42,offset,true);
+      central.set(name,46);
+      directory.push(central);
+      directorySize+=central.length;
+      data.push(local,blob);
+      offset=next;
+    }
+    function finish() {
+      const end=new DataView(new ArrayBuffer(22));
+      end.setUint32(0,0x06054b50,true);
+      end.setUint16(8,directory.length,true);
+      end.setUint16(10,directory.length,true);
+      end.setUint32(12,directorySize,true);
+      end.setUint32(16,offset,true);
+      return new Blob([...data,...directory,end],{type:'application/zip'});
+    }
+    return {add,finish};
+  }
+
+  function pdf(frame,pixels) {
+    // The photographic layer preserves the phone's typography, icons and emoji.
+    // A positioned Unicode layer makes visible message text searchable offline.
+    const chunks=[],offsets=[0],pages=[],fonts=[],codes=new Map();
+    const unit=Math.min(1,14400/Math.max(frame.width,frame.height));
+    const pt=n=>+(n*unit).toFixed(4);
+    const w=pt(frame.width),h=pt(frame.height);
+    let cursor=0;
+    function write(part) {
+      if (typeof part==='string')part=ascii.encode(part);
+      chunks.push(part);
+      cursor+=part.size??part.byteLength;
+    }
+    const reserve=()=>offsets.push(0)-1;
+    function object(body,id=reserve()) {
+      offsets[id]=cursor;
+      write(id+' 0 obj\n'+body+'\nendobj\n');
+      return id;
+    }
+    function stream(body,attrs='') {
+      if(typeof body==='string')body=ascii.encode(body);
+      const id=reserve();offsets[id]=cursor;
+      write(`${id} 0 obj\n<< /Length ${body.size??body.byteLength} ${attrs} >>\nstream\n`);
+      write(body);
+      write('\nendstream\nendobj\n');
+      return id;
+    }
+    write('%PDF-1.7\n%');write(Uint8Array.of(226,227,207,211,10));
+    const catalog=reserve(),tree=reserve(),resources=reserve();
+    function code(ch){
+      if(!codes.has(ch)) {
+        if(!fonts.length || fonts.at(-1).length===255)fonts.push([]);
+        codes.set(ch,{font:fonts.length-1,value:hex(fonts.at(-1).push(ch))});
+      }
+      return codes.get(ch);
+    }
+    function fontTables() {
+      const refs=[];
+      // A blank Type 3 glyph gives the selection layer a consistent advance.
+      const blank=stream('600 0 d0\n');
+      fonts.forEach((letters,index)=>{
+        const names=letters.map((_,n)=>'/g'+(n+1));
+        const pairs=letters.map((ch,n)=>{
+          let utf16='';
+          for(let j=0;j<ch.length;j++)utf16+=hex(ch.charCodeAt(j),4);
+          return '<'+hex(n+1)+'> <'+utf16+'>';
+        });
+        let cmap=`/CIDInit /ProcSet findresource begin
+12 dict begin begincmap
+/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def
+/CMapName /ChatUnicode${index} def
+/CMapType 2 def
+1 begincodespacerange <00> <ff> endcodespacerange\n`;
+        for(let j=0;j<pairs.length;j+=100){
+          const group=pairs.slice(j,j+100);
+          cmap+=group.length+' beginbfchar\n'+group.join('\n')+'\nendbfchar\n';
+        }
+        const map=stream(cmap+'endcmap CMapName currentdict /CMap defineresource pop end end\n');
+        const font=object(`<< /Type /Font /Subtype /Type3 /FontBBox [0 -200 600 800]
+/FontMatrix [0.001 0 0 0.001 0 0] /FirstChar 1 /LastChar ${letters.length}
+/Widths [${'600 '.repeat(letters.length)}]
+/CharProcs << ${names.map(n=>n+' '+blank+' 0 R').join(' ')} >>
+/Encoding << /Type /Encoding /Differences [1 ${names.join(' ')}] >>
+/Resources << >> /ToUnicode ${map} 0 R >>`);
+        refs.push('/F'+index+' '+font+' 0 R');
+      });
+      object('<< '+refs.join(' ')+' >>',resources);
+    }
+    function add(jpeg,lines){
+      const image=stream(jpeg,`/Type /XObject /Subtype /Image /Width ${pixels.width} /Height ${pixels.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode`);
+      let ops=`q ${w} 0 0 ${h} 0 0 cm /Screen Do Q\nBT 3 Tr\n`;
+      for(const line of lines){
+        const chars=Array.from(line.text,code);
+        if(!chars.length || !line.width || !line.height)continue;
+        const sx=pt(line.width/(chars.length*.6)),sy=pt(line.height);
+        ops+=`${sx} 0 0 ${sy} ${pt(line.x)} ${pt(frame.height-line.y-line.height*.8)} Tm\n`;
+        let font=-1;
+        for(const c of chars){
+          if(c.font!==font){
+            if(font>=0)ops+='> Tj ';
+            font=c.font;ops+='/F'+font+' 1 Tf <';
+          }
+          ops+=c.value;
+        }
+        ops+='> Tj\n';
+      }
+      const content=stream(ops+'ET\n');
+      pages.push(object(`<< /Type /Page /Parent ${tree} 0 R /MediaBox [0 0 ${w} ${h}]
+/Resources << /XObject << /Screen ${image} 0 R >> /Font ${resources} 0 R >>
+/Contents ${content} 0 R >>`));
+    }
+    function finish(){
+      fontTables();
+      object(`<< /Type /Pages /Count ${pages.length} /Kids [${pages.map(n=>n+' 0 R').join(' ')}] >>`,tree);
+      object(`<< /Type /Catalog /Pages ${tree} 0 R >>`,catalog);
+      const xref=cursor;
+      write(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
+      for(const n of offsets.slice(1))write(String(n).padStart(10,'0')+' 00000 n \n');
+      write(`trailer\n<< /Size ${offsets.length} /Root ${catalog} 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+      return new Blob(chunks,{type:'application/pdf'});
+    }
+    return {add,finish};
+  }
+  return {zip,pdf};
+})();
+
+</script>
+<script>
+'use strict';
+
+// Export the already filtered chat, never the backing project or the editor.
+// The resulting file has no scripts, controls, file contents or external assets.
+function chatHTML(side) {
+  const source = screens[side];
+  const doc = document.implementation.createHTMLDocument();
+  doc.documentElement.lang = 'en';
+  doc.head.innerHTML = `<meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="format-detection" content="telephone=no, address=no, email=no">
+    <title></title>`;
+  const chat = doc.createElement('main');
+  chat.className = 'chat-screen';
+  for (const theme of ['dark', 'business']) {
+    chat.classList.toggle(theme, source.classList.contains(theme));
+  }
+  const header = doc.createElement('header');
+  header.className = 'contact-bar';
+  header.append(doc.importNode(source.querySelector('.contact-bar .contact'), true));
+  doc.title = 'Chat with ' + header.querySelector('.contact-name').textContent;
+  const wall = doc.createElement('div');
+  wall.className = 'wall';
+  wall.style.backgroundImage = source.querySelector('.wall').style.backgroundImage;
+  const messages = doc.importNode(source.querySelector('.history .conversation'), true);
+  for (const empty of messages.querySelectorAll('.empty')) empty.textContent = 'No messages';
+  wall.append(messages);
+  chat.append(header, wall);
+  doc.body.append(chat);
+
+  // Keep visible photos, maps, poll scores, event responses and document labels.
+  // Drop editor hints and actions that would do nothing in an offline transcript.
+  for (const item of chat.querySelectorAll('.ra-forward, .ra-doc > .glyph:last-child, .ra-line')) {
+    if (item.matches('.ra-event .ra-line')) {
+      item.textContent = item.textContent.replace('I’m going', 'Going');
+    } else item.remove();
+  }
+  for (const detail of messages.querySelectorAll('.call-inner.missed > span > b + span')) {
+    if (detail.textContent === 'Tap to call back') detail.textContent = 'Incoming';
+  }
+  for (const button of chat.querySelectorAll('button')) {
+    const block = doc.createElement('div');
+    block.className = button.className;
+    if (button.getAttribute('aria-pressed') === 'true') block.classList.add('selected-vote');
+    block.append(...button.childNodes);
+    button.replaceWith(block);
+  }
+  for (const node of chat.querySelectorAll('[data-id], [data-expires], [title], [tabindex], [id]')) {
+    for (const attr of ['data-id','data-expires','title','tabindex','id']) node.removeAttribute(attr);
+  }
+
+  const style = doc.createElement('style');
+  style.textContent = window.offlineScreenCSS + `
+    html, body { margin: 0; background: #e3e9e8; }
+    body:has(.dark) { background: #0c1013; }
+    .chat-screen {
+      max-width: 720px; margin: auto; height: auto; min-height: 100vh; min-height: 100dvh;
+      overflow: visible; box-shadow: 0 0 24px #0001;
+    }
+    .chat-screen .contact-bar { position: sticky; top: 0; z-index: 3; padding: 0 16px; height: 56px; }
+    .chat-screen .wall { background-position: center top; background-size: 100% auto; background-repeat: repeat-y; }
+    .chat-screen .conversation { padding-bottom: 18px; }
+    .chat-screen .bubble, .chat-screen .quoted-msg { user-select: text; cursor: auto; }
+    .chat-screen .bubble:hover { filter: none; }
+    .chat-screen .ra-vote:hover, .chat-screen .ra-line:hover { background: none; }
+    .chat-screen .ra-vote.selected-vote .ra-radio { background: var(--ra-tint); border-color: var(--ra-tint); color: var(--bubble); }
+    .chat-screen .bubble.ra-rich .quoted-msg { margin: 6px 8px 0; }
+    .chat-screen .bubble.with-photo { max-width: 360px; }
+    .chat-screen .bubble .photo-message { height: auto; max-height: none; aspect-ratio: auto; }
+    .chat-screen .bubble .meta { user-select: text; }
+    .chat-screen .call-inner { padding-right: 74px; }
+    .chat-screen .tombstone i { min-width: 0; }
+    @media (min-width: 520px) {
+      .chat-screen .conversation { padding: 8px 24px 26px; }
+      .chat-screen .bubble { max-width: 80%; font-size: 15px; line-height: 20px; }
+    }
+    @media print {
+      @page { margin: 12mm; }
+      body, body:has(.dark) { background: white; }
+      .chat-screen, .chat-screen .wall, .chat-screen .conversation { display: block; }
+      .chat-screen {
+        max-width: none; min-height: 0; box-shadow: none; background: white;
+        print-color-adjust: exact; -webkit-print-color-adjust: exact;
+      }
+      .chat-screen .wall { background-image: none !important; }
+      .chat-screen .contact-bar { position: static; break-after: avoid; }
+      .chat-screen .bubble, .chat-screen .date-pill { width: fit-content; break-inside: avoid; }
+      .chat-screen .bubble { border: 1px solid #ccc; }
+      .chat-screen .bubble.mine { margin-left: auto; }
+      .chat-screen .date-pill { margin-inline: auto; break-after: avoid; }
+    }`;
+  doc.head.append(style);
+  return new Blob(['<!doctype html>\n', doc.documentElement.outerHTML], {type:'text/html;charset=utf-8'});
+}
+
+</script>
+<script>
+'use strict';
+
+const FullChat = (() => {
+  const formats = {pdf:'PDF',zip:'PNG ZIP',html:'HTML'};
+  let busy=false;
+
+  function controls(side) {
+    const role=side===2?'third':roles[side].toLowerCase();
+    return `<div class="full-save" role="group" aria-label="Download full ${role} chat">
+      <div class="full-label"><strong>Full chat</strong><span class="export-contact" dir="auto"></span></div>
+      <div class="full-formats">
+        <button type="button" data-full="pdf" aria-label="Download full ${role} chat as PDF" title="Download the entire chat as one searchable PDF">${icon('FileText',16)} PDF</button>
+        <button type="button" data-full="zip" aria-label="Download all ${role} chat screenshots as ZIP" title="Save every screen as a numbered PNG in one ZIP">${icon('Images',16)} PNG ZIP</button>
+        <button type="button" data-full="html" aria-label="Download full ${role} chat as HTML" title="Save just this conversation as a standalone HTML file">${icon('FileCode2',16)} HTML</button>
+      </div>
+    </div>`;
+  }
+  function update(side) {
+    const section=$('#preview'+side);
+    $('.export-contact',section).textContent=project.profiles[peer(side)].name;
+    const empty=!$('.conversation > .bubble',screens[side]);
+    $$('[data-full]',section).forEach(btn=>btn.disabled=empty);
+  }
+  function bind(side) {
+    const section=$('#preview'+side);
+    $$('[data-full]',section).forEach(btn=>btn.onclick=()=>download(side,btn.dataset.full));
+  }
+  function nameFor(s){
+    return s.normalize('NFC').replace(/[\x00-\x1f\\/:*?"<>|\u202a-\u202e\u2066-\u2069]+/g,' ')
+      .trim().replace(/\s+/g,'-').replace(/^\.+|\.+$/g,'').slice(0,48)||'Chat';
+  }
+  function progress(title,subject) {
+    const d=el('dialog','studio-modal export-progress');
+    d.setAttribute('aria-label',title);
+    d.innerHTML=`<div class="export-symbol">${icon('Download',21)}</div>
+      <h2></h2><p class="export-subject" dir="auto"></p><progress></progress>
+      <div class="export-status"><span role="status">Preparing messages…</span>
+      <button type="button" class="btn outline">Cancel</button></div>`;
+    $('h2',d).textContent=title;
+    $('.export-subject',d).textContent=subject;
+    let stopped=false;
+    function abort(){
+      stopped=true;
+      const b=$('button',d);
+      b.disabled=true;b.textContent='Stopping…';
+    }
+    $('button',d).onclick=abort;
+    d.oncancel=e=>{e.preventDefault();abort();};
+    document.body.append(d);
+    d.showModal();
+    return {
+      check(){if(stopped)throw new DOMException('Cancelled','AbortError');},
+      set(i,total,message){
+        const bar=$('progress',d);bar.max=total;bar.value=i;
+        $('[role="status"]',d).textContent=message;
+      },
+      close(){d.close();d.remove();}
+    };
+  }
+
+  // Work on an unscaled, frozen copy. No scrolling the live preview or
+  // exposing a draft, selection, call overlay, or attachment drawer in a file.
+  function copyScreen(side,other,frame) {
+    const source=screens[side];
+    const screen=source.cloneNode(false);
+    screen.style.cssText=`width:${frame.width}px;height:${frame.height}px;`;
+    const header=$('.contact-bar',source).cloneNode(true);
+    const wall=$('.wall',source).cloneNode(false);
+    const history=el('div','history');
+    const conversation=el('div','conversation');
+    if(other===peer(side)) {
+      for(const node of $('.conversation',source).children)conversation.append(node.cloneNode(true));
+    }else{
+      const person=project.profiles[other];
+      $('.contact-name',header).textContent=person.name;
+      $('.contact-status',header).textContent=person.status;
+      avatar($('.portrait',header),person);
+      visibleMessages(side,other).forEach((m,i,list)=>addMessage(conversation,side,m,list[i-1]));
+    }
+    history.append(conversation);
+    const draft=el('div','reply-draft');draft.hidden=true;
+    const compose=$('.phone-compose',source).cloneNode(true);
+    const field=$('.inline-message',compose);
+    field.value='';field.placeholder='Message';
+    $('.camera',compose).hidden=false;
+    $('.clip',compose).innerHTML=chatIcon('clip');
+    $('.record',compose).hidden=false;
+    $('.submit-message',compose).hidden=true;
+    wall.append(history,draft,compose);
+    screen.append($('.status-bar',source).cloneNode(true),header,wall);
+    return screen;
+  }
+
+  // Read line boxes from the browser rather than estimating characters per line.
+  // The same measurements guide both long-message breaks and the PDF text layer.
+  function textLines(root,origin) {
+    const result=[],range=document.createRange();
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    let node;
+    while((node=walker.nextNode())){
+      if(!node.data.trim() || node.parentElement.closest('svg,.quoted-msg span'))continue;
+      const pieces=[];
+      function read(start,end){
+        range.setStart(node,start);range.setEnd(node,end);
+        const rects=range.getClientRects();
+        if(!rects.length)return;
+        let mid=Math.floor((start+end)/2);
+        if(node.data.charCodeAt(mid)>=0xdc00 && node.data.charCodeAt(mid)<=0xdfff)mid++;
+        if(mid>start&&mid<end&&Math.abs(rects[0].top-rects[rects.length-1].top)>4){
+          read(start,mid);read(mid,end);return;
+        }
+        const box=range.getBoundingClientRect();
+        if(box.height===0)return;
+        const previous=pieces.at(-1),part=node.data.slice(start,end);
+        if(previous && Math.abs(previous.top-box.top)<4){
+          previous.left=Math.min(previous.left,box.left);
+          previous.right=Math.max(previous.right,box.right);
+          previous.text+=part;
+        }else pieces.push({left:box.left,right:box.right,top:box.top,height:box.height,text:part});
+      }
+      for(const segment of node.data.matchAll(/[^\r\n]+/g))read(segment.index,segment.index+segment[0].length);
+      for(const r of pieces)if(r.text.trim()&&r.right>r.left)result.push({
+        x:r.left-origin.left,y:r.top-origin.top,width:r.right-r.left,height:r.height,text:r.text
+      });
+    }
+    return result;
+  }
+  function safeBreak(blocks,start,limit) {
+    // Prefer whitespace between lines and avoid cutting through photos, polls,
+    // or a vote row. Overlapping font boxes use the midpoint of the line gap.
+    let cut=limit;
+    for(let i=blocks.length-1;i>=0;i--){
+      const block=blocks[i];
+      if(block.top>=cut || block.bottom<=cut)continue;
+      if(block.top<=start+12)break;
+      const previous=blocks[i-1];
+      if(previous && previous.top<block.top-5 && previous.bottom>=block.top && previous.bottom<=block.top+4){
+        return (block.top+previous.bottom)/2;
+      }
+      cut=block.top;
+    }
+    return cut>start+12?cut:limit;
+  }
+  function paginate(screen,withText) {
+    const log=$('.history',screen), origin=log.getBoundingClientRect();
+    const historyTop=origin.top-screen.getBoundingClientRect().top;
+    const pad=10,capacity=origin.height-2*pad;
+    if(capacity<72)throw new Error('Choose a taller screenshot to fit chat messages.');
+    const pages=[];
+    const pageAt=(start,continued=false)=>({nodes:[],lines:[],pad,start,end:start,continued,more:false});
+    let page,date;
+    for(const bubble of $('.conversation',screen).children) {
+      if(bubble.classList.contains('date-pill')){date=bubble;continue;}
+      if(!bubble.classList.contains('bubble'))continue;
+      const group=date?[date,bubble]:[bubble];
+      date=null;
+      const top=group[0].getBoundingClientRect().top-origin.top;
+      const reaction=$('.reaction-chip',bubble);
+      const bottom=Math.max(bubble.getBoundingClientRect().bottom,reaction?.getBoundingClientRect().bottom||0)-origin.top;
+      if(!page || bottom-page.start>capacity) {
+        if(page)pages.push(page);
+        page=pageAt(top);
+      }
+      const tall=bottom-top>capacity;
+      const lines=(withText||tall)?group.flatMap(n=>textLines(n,origin)):[];
+      let blocks=[];
+      if(tall){
+        blocks=lines.map(l=>({top:l.y,bottom:l.y+l.height}));
+        for(const element of $$('img,.ra-vote,.ra-line,.ra-openmap,.quoted-msg,.meta,.reaction-chip',bubble)){
+          const r=element.getBoundingClientRect();
+          if(r.height<capacity)blocks.push({top:r.top-origin.top,bottom:r.bottom-origin.top});
+        }
+        if(reaction)blocks.push({top:bubble.getBoundingClientRect().bottom-origin.top-24,bottom});
+        blocks.sort((a,b)=>a.top-b.top);
+      }
+      for(;;) {
+        page.nodes.push(...group);
+        page.more=bottom-page.start>capacity;
+        page.end=page.more?safeBreak(blocks,page.start,page.start+capacity):bottom;
+        if(withText)for(const line of lines){
+          const mid=line.y+line.height/2;
+          if(mid>=page.start && mid<page.end)
+            page.lines.push({...line,y:line.y-page.start+pad+historyTop});
+        }
+        if(!page.more)break;
+        pages.push(page);
+        page=pageAt(page.end,true);
+      }
+    }
+    if(page)pages.push(page);
+    return pages;
+  }
+  const pause=()=>new Promise(resolve=>setTimeout(resolve,0));
+
+  async function download(side,format,all=false) {
+    if(busy)return;
+    const current=peer(side);
+    const targets=all?Array.from(new Set(project.messages.filter(m=>(m.from===side||m.to===side)&&!m.hiddenFor?.includes(side))
+      .map(m=>m.from===side?m.to:m.from))):[current];
+    if(!targets.length || !all && !visibleMessages(side,current).length)return notify('This chat has no messages to save.');
+    const profile=project.profiles[side];
+    const person=project.profiles[current];
+    const base=nameFor(profile.name)+'-'+(all?'all-chats':nameFor(person.name));
+    if(format==='html'){
+      try {saveFile(chatHTML(side),base+'.html');notify('Chat saved as HTML');}
+      catch(e){console.error(e);notify('Could not create this HTML file.');}
+      return;
+    }
+    if(!applyScreenSize())return;
+    updatePhoneStatus();
+    const frame={...phoneFrame},size={width:project.device.width,height:project.device.height};
+    const isZip=format==='zip';
+    const label=all?profile.name+' · '+targets.length+' chats':profile.name+' ↔ '+person.name;
+    const task=progress(isZip?'Saving screenshots':'Creating PDF',label);
+    const staging=el('div');
+    staging.inert=true;
+    staging.style.cssText='position:fixed;top:0;left:0;z-index:-100;visibility:hidden;pointer-events:none;overflow:hidden;width:1px;height:1px';
+    document.body.append(staging);
+    busy=true;
+    try{
+      await document.fonts.ready;
+      await pause();
+      // Keep PDFs readable when a small PNG size is selected.
+      const magnify=isZip?1:Math.max(1,Math.min(3*frame.width/size.width,4096/Math.max(size.width,size.height)));
+      const pixels={width:Math.round(size.width*magnify),height:Math.round(size.height*magnify)};
+      const writer=isZip?ChatFiles.zip():ChatFiles.pdf(frame,pixels);
+      let count=0;
+      for(const [n,other] of targets.entries()){
+        task.check();
+        const screen=copyScreen(side,other,frame);
+        staging.replaceChildren(screen);
+        await Promise.all($$('img',screen).map(img=>img.decode().catch(()=>{})));
+        const pages=paginate(screen,!isZip);
+        const folder=all?String(n+1).padStart(3,'0')+'-'+nameFor(project.profiles[other].name)+'/':'';
+        for(const [i,page] of pages.entries()){
+          task.check();
+          const prefix=all?'Chat '+(n+1)+' of '+targets.length+' · ':'';
+          task.set(n+i/pages.length,targets.length,prefix+(isZip?'Screen ':'Page ')+(i+1)+' of '+pages.length);
+          const data=snapshotDOM(screen,page);
+          const blob=await renderPhone(data,pixels,frame,isZip?'image/png':'image/jpeg');
+          task.check();
+          if(isZip)await writer.add(folder+String(i+1).padStart(Math.max(4,String(pages.length).length),'0')+'.png',blob);
+          else writer.add(blob,page.lines);
+          count++;
+          await pause();
+        }
+      }
+      if(!count)throw new Error('This chat has no messages to save.');
+      task.set(1,1,'Finishing '+formats[format]+'…');
+      await pause();task.check();
+      const file=writer.finish();
+      const suffix=isZip?'-'+size.width+'x'+size.height+'.zip':'.pdf';
+      saveFile(file,base+suffix);
+      notify(isZip?'Saved '+count+' screenshot'+(count===1?'':'s')+' in one ZIP':'PDF saved · '+count+' page'+(count===1?'':'s'));
+    }catch(error){
+      if(error.name==='AbortError')notify('Export cancelled');
+      else{
+        console.error('Chat download failed',error);
+        notify(error.name==='Error'?error.message:'Unable to create this file. Try a smaller size in Chrome or Edge.');
+      }
+    }finally{
+      staging.remove();task.close();busy=false;
+    }
+  }
+  function allChats(){
+    const d=modal('Save all chats',`<p class="detail">Download one ZIP with a separate folder of numbered screenshots for every conversation on the selected phone. This includes archived chats.</p>
+      <label class="field">Phone<select name="phone"></select></label>
+      <p class="field-note">Each PNG uses the size in Screen settings. Drafts and messages hidden on this phone are excluded.</p>
+      ${formActions('Download ZIP')}`,form=>{
+        const side=+form.elements.phone.value;
+        d.close();download(side,'zip',true);
+      });
+    const select=$('select',d);
+    views.forEach(i=>select.add(new Option(roles[i]+' · '+project.profiles[i].name,i)));
+    select.value=active;
+  }
+  return {controls,bind,update,allChats};
+})();
+
+</script>
+<script>
+'use strict';
+
 let toastTimer;
 let saveTicket = 0;
 let active = 0;
@@ -4544,6 +5146,7 @@ function bindSide(side) {
   $('.person', editor).onclick = () => editProfile(side);
   $('.contact', screen).onclick = () => editProfile(peer(side));
   bindThread(side);
+  FullChat.bind(side);
   $('.more', screen).onclick = () => screenOptions(side);
   $('.background', section).onclick = () => backgroundEditor(side);
   $('.save-shot', section).onclick = () => exportView(side);
@@ -4589,6 +5192,7 @@ function replaceProject(data) {
 }
 
 function projectAction(action) {
+  if(action==='all-chats')return FullChat.allChats();
   const explanation = 'This replaces the current conversation and profiles. Save a project file first if you want to keep them.';
   if (action === 'export') {
     try {

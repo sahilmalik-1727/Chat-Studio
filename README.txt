@@ -17,8 +17,8 @@ above each phone. The picture button changes wallpaper and light or dark theme.
 Project > New chat starts a blank project. Clear chat affects the selected pair.
 
 Message controls
-Choose a shared date and a time for each writer. Enter sends and Shift+Enter
-starts another line. Normal sends can use the same minute or a later time.
+Choose a shared date and a time for each writer. Click Send or press Enter.
+Shift+Enter starts another line. Normal sends can use the same minute or a later time.
 Right-click a bubble to add a message, call or attachment before or after it.
 Use a date and time between its neighbors. To go earlier than the first item,
 use Add message before on that item. On touchscreens hold a bubble and tap
@@ -41,6 +41,27 @@ uploaded. Gallery, Camera and AI images import existing pictures from disk.
 Everything is simulated locally. No messaging, tracking, audio or video
 transmission or generation services are connected. Extra address book contacts
 without a phone use Simulate answer. Home tabs are local previews.
+
+Download a chat
+The Full chat row under each phone names the selected contact. Open a chat
+with messages, then choose any of the three buttons. Your scroll position
+and unsent draft stay intact.
+
+PDF saves the full conversation as one searchable document, with a phone
+screen on each page. PNG ZIP saves one ZIP of images in reading order.
+The images use the exact width and height chosen in Screen settings. Both
+formats start at the first message and keep bubbles and reactions together
+where possible. An extra-long message continues on the next screen.
+
+HTML saves just this conversation as a single offline, scrollable webpage.
+It includes photos and visible file cards. Original document files are
+stored only in your project. The HTML file is a read-only copy.
+
+For more than one conversation, use Project > Save all chats as PNGs and
+select a phone. This includes archived chats. Each chat with visible messages
+gets its own folder inside the ZIP. All full-chat downloads exclude drafts and
+messages hidden on that phone. A deletion notice remains if shown in the chat.
+Use Cancel during a large export to stop it before downloading.
 
 Save screenshot exports the visible phone as a PNG with your chosen dimensions,
 clock, signal icons and battery. The footer stays outside the image. Battery can

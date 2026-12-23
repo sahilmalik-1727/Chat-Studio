@@ -139,6 +139,7 @@ function bindSide(side) {
   $('.person', editor).onclick = () => editProfile(side);
   $('.contact', screen).onclick = () => editProfile(peer(side));
   bindThread(side);
+  FullChat.bind(side);
   $('.more', screen).onclick = () => screenOptions(side);
   $('.background', section).onclick = () => backgroundEditor(side);
   $('.save-shot', section).onclick = () => exportView(side);
@@ -184,6 +185,7 @@ function replaceProject(data) {
 }
 
 function projectAction(action) {
+  if(action==='all-chats')return FullChat.allChats();
   const explanation = 'This replaces the current conversation and profiles. Save a project file first if you want to keep them.';
   if (action === 'export') {
     try {

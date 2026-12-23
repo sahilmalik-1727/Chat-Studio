@@ -33,3 +33,28 @@
 .short-output #screen-settings{grid-column:1/-1}}
 @media(max-width:980px){.preview .section-head{position:static;width:100%;height:34px;margin-bottom:7px}.preview .section-head h2{display:block}.preview .save-shot{width:100%}.view-switch button{font-size:12px}.container{width:94%}}
 @media(max-width:680px){.container{max-width:460px}.workspace{gap:9px}.editor{order:3}.view-switch{order:1}.preview{order:2}#screen-settings{order:4}.preview .section-head h2{font-size:16px}.edition{margin-bottom:8px}.draft textarea{font-size:16px}}
+
+/* Whole-conversation downloads live outside the phone image. */
+.full-save{margin:13px 0 0}
+.full-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 1px 7px}
+.full-label strong{font-size:13px;font-weight:640;white-space:nowrap}
+.export-contact{min-width:0;color:#586963;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.full-formats{display:grid;grid-template-columns:.89fr 1.22fr 1fr;border-radius:10px;box-shadow:0 1px 2px #102b2406;background:white;border:1px solid var(--stroke)}
+.full-formats button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;white-space:nowrap;color:#284139;font-weight:620;font-size:12.5px;height:39px}
+.full-formats button:first-child{border-radius:9px 0 0 9px}
+.full-formats button:last-child{border-radius:0 9px 9px 0}
+.full-formats button+button{border-left:1px solid var(--line)}
+.full-formats button:enabled:hover{background:var(--wash);color:var(--deep)}
+.full-formats button .glyph{color:var(--green)}
+.full-formats button:first-child .glyph{color:#b34840}
+.full-formats button:last-child .glyph{color:#4466a0}
+.export-progress{width:min(388px,calc(100vw - 24px))}
+.export-symbol{display:grid;place-items:center;background:var(--wash);color:var(--deep);width:40px;height:40px;border-radius:11px;margin-bottom:15px}
+.export-progress .export-subject{margin-top:5px;color:var(--muted);overflow-wrap:anywhere}
+.export-progress progress{display:block;width:100%;height:7px;accent-color:var(--green);appearance:none;margin:20px 0 14px}
+.export-progress progress::-webkit-progress-bar{border-radius:6px;background:#e1ece7}
+.export-progress progress::-webkit-progress-value{border-radius:6px;background:var(--green)}
+.export-status{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:#52625b;font-variant-numeric:tabular-nums}
+.export-status .btn{height:34px;padding:0 10px}
+@media(min-width:1100px) and (max-width:1210px){.full-formats button{gap:4px;font-size:12px}}
+@media(max-width:680px){.full-formats button{height:44px}.full-save{margin-bottom:12px}}

@@ -83,7 +83,7 @@ function makeWriter(side) {
         <button type="button" class="icon-btn smile" title="Add emoji" aria-label="Add emoji to ${name.toLowerCase()} message">${chatIcon('sticker',23)}</button>
         <button type="button" class="icon-btn attach" title="Attachments" aria-label="Attach to ${name.toLowerCase()} message">${chatIcon('clip',23)}</button>
         <button type="button" class="icon-btn call-record" title="Add a call record" aria-label="Add ${name} call record">${icon('PhoneCall',18)}</button>
-        <button type="button" class="btn primary send" aria-label="Send as ${name.toLowerCase()}">Send ${icon('Send',16)}</button>
+        <button type="submit" class="btn primary send" aria-label="Send as ${name.toLowerCase()}">Send ${icon('Send',16)}</button>
       </div>
     </div>`;
   $('#writers').append(form);
@@ -148,7 +148,8 @@ function makeScreen(side) {
     </div>
     <button class="btn save-shot" aria-label="Save ${name} screenshot" title="Save a 1080 × 1920 PNG">
       ${icon('Download',18)}Save screenshot<span class="output-size">1080 × 1920</span>
-    </button>`;
+    </button>
+    ${FullChat.controls(side)}`;
   screens.push($('.chat-screen', section));
 }
 
@@ -271,6 +272,7 @@ function renderHistory(side, keepPosition = false) {
     fragment.append(hint);
   }
   list.replaceChildren(fragment);
+  FullChat.update(side);
   if (keepPosition && !pos.end) {
     $('.history', screens[side]).scrollTop = pos.top;
     refreshJump(side);
